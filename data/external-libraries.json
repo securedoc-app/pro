@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "categorias": [
+    {
+      "id": "graficos",
+      "titulo": "Gráficos y tableros",
+      "descripcion": "Dibujar gráficos (barras, líneas, pastel, series) en la app."
+    },
+    {
+      "id": "mapas",
+      "titulo": "Mapas",
+      "descripcion": "Mostrar mapas y ubicaciones."
+    },
+    {
+      "id": "animaciones",
+      "titulo": "Animaciones",
+      "descripcion": "Animar elementos de la interfaz."
+    }
+  ],
+  "librerias": [
+    {
+      "id": "highcharts",
+      "nombre": "Highcharts",
+      "categoria": "graficos",
+      "global": "Highcharts",
+      "css": [],
+      "scripts": [
+        "https://cdn.jsdelivr.net/npm/highcharts@11/highcharts.js",
+        "https://cdn.jsdelivr.net/npm/highcharts@11/modules/accessibility.js"
+      ],
+      "api": "Highcharts.chart(contenedor, opciones). Usa SOLO cdn.jsdelivr.net (code.highcharts.com está bloqueado)."
+    },
+    {
+      "id": "chartjs",
+      "nombre": "Chart.js",
+      "categoria": "graficos",
+      "global": "Chart",
+      "css": [],
+      "scripts": [
+        "https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"
+      ],
+      "api": "new Chart(canvas, { type, data, options }). Necesita un elemento <canvas>."
+    },
+    {
+      "id": "apexcharts",
+      "nombre": "ApexCharts",
+      "categoria": "graficos",
+      "global": "ApexCharts",
+      "css": [],
+      "scripts": [
+        "https://cdn.jsdelivr.net/npm/apexcharts@3/dist/apexcharts.min.js"
+      ],
+      "api": "new ApexCharts(contenedor, opciones).render()."
+    },
+    {
+      "id": "openlayers",
+      "nombre": "OpenLayers",
+      "categoria": "mapas",
+      "global": "ol",
+      "css": [
+        "https://cdn.jsdelivr.net/npm/ol@10/ol.css"
+      ],
+      "scripts": [
+        "https://cdn.jsdelivr.net/npm/ol@10/dist/ol.js"
+      ],
+      "api": "new ol.Map({ target: \"mapa\", layers: [new ol.layer.Tile({ source: new ol.source.OSM() })], view: new ol.View({ center: ol.proj.fromLonLat([lng, lat]), zoom: 13 }) }). ol.source.OSM() ya incluye la atribución de OpenStreetMap: NO la ocultes. El contenedor necesita altura CSS definida."
+    },
+    {
+      "id": "leaflet",
+      "nombre": "Leaflet",
+      "categoria": "mapas",
+      "global": "L",
+      "css": [
+        "https://cdn.jsdelivr.net/npm/leaflet@1.9/dist/leaflet.css"
+      ],
+      "scripts": [
+        "https://cdn.jsdelivr.net/npm/leaflet@1.9/dist/leaflet.js"
+      ],
+      "api": "L.map(...), L.tileLayer(\"https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png\", { attribution: \"© OpenStreetMap\" }). Incluye SIEMPRE la atribución."
+    },
+    {
+      "id": "animejs",
+      "nombre": "anime.js",
+      "categoria": "animaciones",
+      "global": "anime",
+      "css": [],
+      "scripts": [
+        "https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js"
+      ],
+      "api": "anime({ targets, ... }) para animar propiedades."
+    }
+  ]
+}
