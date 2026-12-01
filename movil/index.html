@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta
+  http-equiv="Content-Security-Policy"
+  content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.gstatic.com https://unpkg.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com https://unpkg.com https://cdnjs.cloudflare.com; font-src 'self' data: https:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; frame-src 'self' about: data: blob: https:; manifest-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https:"
+>
+<meta name="theme-color" content="#0b1219">
+<meta name="description" content="Lanzador móvil de tus aplicaciones SecureDoc.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SecureDoc">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="./icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<script src="./theme.js"></script>
+<link rel="stylesheet" href="./movil.css">
+<title>SecureDoc Móvil</title>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Saltar al contenido</a>
+
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <img class="brand-img" src="./icons/icon-192.png" alt="">
+      </span>
+      <span class="brand-text">
+        <strong>SecureDoc</strong>
+        <small>Mis aplicaciones</small>
+      </span>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn btn-sm btn-install d-none" type="button" id="btn-install">
+        Instalar app
+      </button>
+      <button class="btn btn-sm btn-ghost d-none" type="button" id="btn-logout">
+        Salir
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content" class="main">
+    <section id="login-view" class="view" aria-labelledby="login-title">
+      <div class="login-card">
+        <div class="login-head">
+          <span class="brand-mark brand-mark-lg" aria-hidden="true">
+            <img class="brand-img" src="./icons/icon-192.png" alt="">
+          </span>
+          <h1 id="login-title">Tus aplicaciones, en el móvil</h1>
+          <p>Entra con la misma cuenta de SecureDoc.</p>
+        </div>
+
+        <div id="login-alert" class="alert d-none" role="alert" aria-live="assertive"></div>
+
+        <form id="login-form" novalidate>
+          <label class="field" for="login-email">
+            <span>Correo electrónico</span>
+            <input id="login-email" type="email" inputmode="email" autocomplete="email" placeholder="tu@email.com" maxlength="254" required>
+          </label>
+          <label class="field" for="login-password">
+            <span>Contraseña</span>
+            <span class="password-wrap">
+              <input id="login-password" type="password" autocomplete="current-password" placeholder="Tu contraseña" maxlength="128" required>
+              <button class="password-toggle" type="button" id="btn-password" aria-label="Mostrar contraseña" aria-pressed="false">Ver</button>
+            </span>
+          </label>
+          <button class="btn btn-primary btn-block" type="submit" id="btn-login">Entrar</button>
+        </form>
+
+        <div class="login-links">
+          <button class="link-button" type="button" id="btn-forgot">¿Olvidaste tu contraseña?</button>
+          <a class="link-button" href="../index.html">Crear cuenta en SecureDoc web</a>
+        </div>
+
+        <p class="login-note">
+          Al abrir una app se pedirá tu frase maestra. La biometría y el bloqueo
+          automático llegan en la Fase 3.
+        </p>
+      </div>
+    </section>
+
+    <section id="loading-view" class="view d-none" aria-live="polite">
+      <div class="loading-card">
+        <span class="spinner" aria-hidden="true"></span>
+        <p id="loading-text">Cargando tus aplicaciones…</p>
+      </div>
+    </section>
+
+    <section id="apps-view" class="view d-none" aria-labelledby="apps-title">
+      <div class="apps-head">
+        <div>
+          <p class="eyebrow">Lanzador</p>
+          <h1 id="apps-title">Mis aplicaciones</h1>
+          <p class="apps-sub" id="apps-sub">—</p>
+        </div>
+        <button class="btn btn-sm btn-ghost" type="button" id="btn-refresh">Actualizar</button>
+      </div>
+
+      <div id="offline-banner" class="banner banner-warn d-none" role="status">
+        Sin conexión. Mostrando la última lista guardada.
+      </div>
+      <div id="deep-banner" class="banner banner-info d-none" role="status"></div>
+
+      <div class="toolbar">
+        <label class="search" for="search">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <input id="search" type="search" placeholder="Buscar por nombre o slug" autocomplete="off" spellcheck="false" aria-label="Buscar aplicaciones">
+        </label>
+        <span class="count" id="apps-count">0 apps</span>
+      </div>
+
+      <div id="apps-list" class="apps-grid" aria-live="polite"></div>
+
+      <div id="apps-empty" class="empty d-none">
+        <p class="empty-title" id="empty-title">No tienes apps publicadas</p>
+        <p class="empty-text" id="empty-text">Publica una app desde Desarrollo en SecureDoc web y aparecerá aquí.</p>
+        <a class="btn btn-primary" href="../index.html">Ir a SecureDoc web</a>
+      </div>
+    </section>
+
+    <section id="error-view" class="view d-none" aria-labelledby="error-title">
+      <div class="login-card">
+        <h1 id="error-title">No se pudo cargar</h1>
+        <p id="error-text" class="error-text"></p>
+        <div class="error-actions">
+          <button class="btn btn-primary" type="button" id="btn-retry">Reintentar</button>
+          <button class="btn btn-ghost" type="button" id="btn-error-logout">Volver a entrar</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>SecureDoc Móvil</span>
+    <span id="foot-state">Fase 2 · lanzador</span>
+  </footer>
+</div>
+
+
+<div id="unlock-modal" class="overlay d-none" role="dialog" aria-modal="true" aria-labelledby="unlock-title">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <p class="eyebrow">Acceso cifrado</p>
+        <h2 id="unlock-title">Desbloquear aplicación</h2>
+      </div>
+      <button class="icon-btn" type="button" id="unlock-close" aria-label="Cerrar">×</button>
+    </div>
+    <p class="modal-sub">Introduce tu frase maestra para abrir <strong id="unlock-app"></strong>.</p>
+    <div id="unlock-error" class="alert d-none" role="alert"></div>
+    <label class="field" for="unlock-phrase">
+      <span>Frase maestra</span>
+      <span class="password-wrap">
+        <input id="unlock-phrase" type="password" autocomplete="current-password" placeholder="Tu frase maestra" spellcheck="false">
+        <button class="password-toggle" type="button" id="unlock-eye" aria-label="Mostrar frase" aria-pressed="false">Ver</button>
+      </span>
+    </label>
+    <p class="login-note">La frase solo se usa en este dispositivo y no se envía al servidor.</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" type="button" id="unlock-cancel">Cancelar</button>
+      <button class="btn btn-primary" type="button" id="unlock-submit">Desbloquear</button>
+    </div>
+  </div>
+</div>
+
+<div id="confirm-modal" class="overlay d-none" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+  <div class="modal-card">
+    <h2 id="confirm-title">Confirmar</h2>
+    <p id="confirm-message" class="modal-sub"></p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" type="button" id="confirm-cancel">Cancelar</button>
+      <button class="btn btn-primary" type="button" id="confirm-ok">Continuar</button>
+    </div>
+  </div>
+</div>
+
+<section id="runner-view" class="runner-view d-none" aria-labelledby="runner-title">
+  <header class="runner-bar">
+    <button class="runner-btn" type="button" id="runner-back" aria-label="Volver a la lista">←</button>
+    <div class="runner-heading">
+      <strong id="runner-title">Aplicación</strong>
+      <small id="runner-sub">Datos reales</small>
+    </div>
+    <button class="runner-btn" type="button" id="runner-close" aria-label="Cerrar aplicación">×</button>
+  </header>
+  <div id="runner-status" class="runner-status"><span class="spinner" aria-hidden="true"></span><span id="runner-status-text">Cargando aplicación…</span></div>
+  <iframe id="runner-frame" class="runner-frame" title="Aplicación SecureDoc"></iframe>
+  <div id="runner-net" class="runner-net d-none" role="status"></div>
+  <div id="runner-error" class="runner-error d-none" role="alert">
+    <div class="runner-error-card">
+      <h2>No se pudo abrir</h2>
+      <p id="runner-error-text"></p>
+      <button class="btn btn-primary" type="button" id="runner-error-back">Volver</button>
+    </div>
+  </div>
+</section>
+
+<div id="toast" class="toast d-none" role="status" aria-live="polite"></div>
+
+<script defer src="../js/firebase-config.js"></script>
+<script
+  defer
+  src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"
+  integrity="sha384-AQ3POAMqIhwS81FrUH95ekxqBZHeP5tG2JfEL3+7GuTtfRLWnrRh32UxwzM+//A9"
+  crossorigin="anonymous"
+></script>
+<script
+  defer
+  src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"
+  integrity="sha384-TnlRYaR4JYz/lpaGuaiU61PjNberSA4vjLjtF+oRC/IkohkJqnWxw5EmDSOt1vA1"
+  crossorigin="anonymous"
+></script>
+<script
+  defer
+  src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"
+  integrity="sha384-qn4Jh88HhJA8dplNQyGjOh9OGI4izVhrfj/qIFgaKcdgOE06pXqIKGlsCILZcLAC"
+  crossorigin="anonymous"
+></script>
+<script defer src="../js/crypto.js"></script>
+<script defer src="../js/github.js"></script>
+<script defer src="../js/user-firebase.js"></script>
+<script defer src="../js/connections.js"></script>
+<script defer src="../js/app-runner.js"></script>
+<script defer src="./movil.js"></script>
+</body>
+</html>
