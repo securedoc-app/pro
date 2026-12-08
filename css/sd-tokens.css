@@ -1,0 +1,129 @@
+/*
+ * SecureDoc · tokens semánticos
+ * Fase 1. Una fuente por superficie: la mesa nueva usa --sd-*.
+ * No define ni sobrescribe variables --bs-* globales.
+ */
+:root {
+  --sd-font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sd-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --sd-color-bg: #f6f7fa;
+  --sd-color-surface: #ffffff;
+  --sd-color-surface-soft: #fafbfc;
+  --sd-color-ink: #12151c;
+  --sd-color-ink-soft: #394150;
+  --sd-color-muted: #5f6775;
+  --sd-color-line: #e2e5eb;
+  --sd-color-line-strong: #cdd2dc;
+  --sd-color-brand: #4f46e5;
+  --sd-color-brand-strong: #3730a3;
+  --sd-color-action: #4f46e5;
+  --sd-color-action-strong: #3730a3;
+  --sd-color-brand-soft: #eef2ff;
+  --sd-color-on-brand: #ffffff;
+  --sd-color-success: #0f6b43;
+  --sd-color-success-soft: #eaf8f1;
+  --sd-color-warning: #8a5200;
+  --sd-color-warning-soft: #fff6e5;
+  --sd-color-danger: #a51f36;
+  --sd-color-danger-soft: #fff0f2;
+
+  --sd-space-1: 4px;
+  --sd-space-2: 8px;
+  --sd-space-3: 12px;
+  --sd-space-4: 16px;
+  --sd-space-5: 24px;
+  --sd-space-6: 32px;
+  --sd-space-7: 48px;
+  --sd-space-8: 64px;
+
+  --sd-radius-sm: 8px;
+  --sd-radius-md: 12px;
+  --sd-radius-lg: 16px;
+  --sd-radius-pill: 999px;
+
+  --sd-shadow-sm: 0 1px 2px rgba(18, 21, 28, .03);
+  --sd-shadow-md: 0 18px 45px -30px rgba(18, 21, 28, .35);
+  --sd-shadow-dialog: 0 30px 80px -30px rgba(18, 21, 28, .5);
+
+  --sd-focus-color: #4f46e5;
+  --sd-focus-width: 2px;
+  --sd-focus-offset: 3px;
+
+  --sd-z-dock: 40;
+  --sd-z-overlay: 80;
+  --sd-z-dialog: 100;
+  --sd-z-toast: 120;
+
+  --sd-duration-fast: 150ms;
+  --sd-duration-base: 200ms;
+  --sd-ease: cubic-bezier(.2, .75, .25, 1);
+
+  --sd-text-xs: 11px;
+  --sd-text-sm: 12px;
+  --sd-text-base: 14px;
+  --sd-text-md: 16px;
+  --sd-text-lg: 20px;
+  --sd-text-xl: 28px;
+  --sd-text-2xl: 36px;
+  --sd-text-3xl: 44px;
+  --sd-leading-tight: 1.1;
+  --sd-leading-base: 1.5;
+
+  --sd-control-height: 36px;
+  --sd-control-height-touch: 44px;
+}
+
+/* Tema oscuro explícito. No depende de Bootswatch. */
+[data-sd-theme="dark"] {
+  --sd-color-bg: #0c1017;
+  --sd-color-surface: #121821;
+  --sd-color-surface-soft: #161d27;
+  --sd-color-ink: #f2f4f8;
+  --sd-color-ink-soft: #c7ceda;
+  --sd-color-muted: #aeb8c8;
+  --sd-color-line: #2a303b;
+  --sd-color-line-strong: #3b4351;
+  --sd-color-brand: #a7a2ff;
+  --sd-color-brand-strong: #c4c0ff;
+  --sd-color-action: #5546e8;
+  --sd-color-action-strong: #4a3dd4;
+  --sd-color-brand-soft: #1c1e3a;
+  --sd-color-on-brand: #ffffff;
+  --sd-color-success: #7ff0c0;
+  --sd-color-success-soft: #12271f;
+  --sd-color-warning: #fbbf24;
+  --sd-color-warning-soft: #2a2111;
+  --sd-color-danger: #ff9aaa;
+  --sd-color-danger-soft: #2b151b;
+  --sd-shadow-sm: 0 1px 2px rgba(0, 0, 0, .2);
+  --sd-shadow-md: 0 20px 60px -30px rgba(0, 0, 0, .8);
+  --sd-shadow-dialog: 0 35px 100px -30px rgba(0, 0, 0, .9);
+  --sd-focus-color: #c9c4ff;
+}
+
+/* Preferencia del sistema cuando el consumidor usa data-sd-theme="auto". */
+@media (prefers-color-scheme: dark) {
+  [data-sd-theme="auto"] {
+    --sd-color-bg: #0c1017;
+    --sd-color-surface: #121821;
+    --sd-color-surface-soft: #161d27;
+    --sd-color-ink: #f2f4f8;
+    --sd-color-ink-soft: #c7ceda;
+    --sd-color-muted: #aeb8c8;
+    --sd-color-line: #2a303b;
+    --sd-color-line-strong: #3b4351;
+    --sd-color-brand: #a7a2ff;
+    --sd-color-brand-strong: #c4c0ff;
+    --sd-color-action: #5546e8;
+    --sd-color-action-strong: #4a3dd4;
+    --sd-color-brand-soft: #1c1e3a;
+    --sd-color-success: #7ff0c0;
+    --sd-color-success-soft: #12271f;
+    --sd-color-warning: #fbbf24;
+    --sd-color-warning-soft: #2a2111;
+    --sd-color-danger: #ff9aaa;
+    --sd-color-danger-soft: #2b151b;
+    --sd-focus-color: #c9c4ff;
+  }
+}
