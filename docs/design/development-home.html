@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecureDoc · Desarrollo · Prototipo Fase 0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="development-workspace.css">
+</head>
+<body>
+  <a class="skip-link" href="#home-main">Saltar al contenido</a>
+  <div class="prototype-flag"><span>FASE 0</span> Prototipo no productivo · Home de Desarrollo</div>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">SD</span><span class="brand-copy"><strong>SecureDoc</strong><small>Desarrollo</small></span></div>
+    <div class="breadcrumb"><span>Desarrollo</span><i class="bi bi-chevron-right"></i><strong id="home-crumb">Proyectos</strong></div>
+    <div class="top-actions"><button class="quiet-btn" type="button"><i class="bi bi-arrow-counterclockwise"></i><span>Historial</span></button><button class="icon-btn" type="button" id="theme-toggle" aria-label="Cambiar tema"><i class="bi bi-moon-stars"></i></button><button class="avatar" type="button" aria-label="Cuenta">FS</button></div>
+  </header>
+
+  <main class="home-shell" id="home-main">
+    <div class="home-head">
+      <div><span class="eyebrow">DESARROLLO</span><h1 id="home-title">Tus proyectos</h1><p class="lede" id="home-lede">Un lugar para cada idea, librería y servicio. Elige un expediente para abrirlo en su mesa.</p></div>
+      <div class="title-actions"><button class="ghost-btn" type="button" id="home-import"><i class="bi bi-box-arrow-in-down"></i>Importar</button><button class="primary-btn" type="button" id="home-new"><i class="bi bi-plus-lg"></i>Nuevo proyecto</button></div>
+    </div>
+
+    <div class="home-tabs" role="tablist" aria-label="Secciones de Desarrollo">
+      <button class="home-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="tab-projects" id="home-tab-projects">Proyectos <span>3</span></button>
+      <button class="home-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-libs" id="home-tab-libs">Librerías <span>2</span></button>
+      <button class="home-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-svc" id="home-tab-svc">Servicios <span>1</span></button>
+    </div>
+
+    <div class="home-toolbar">
+      <label class="search home-search"><i class="bi bi-search"></i><input id="home-search-input" type="search" placeholder="Buscar proyectos…" aria-label="Buscar proyectos"></label>
+      
+    </div>
+
+    <div class="home-layout">
+      <div class="home-main-panels"><section class="project-list" id="tab-projects" role="tabpanel" aria-labelledby="home-tab-projects">
+        <a class="project-row is-focused" href="development-workspace.html?project=inventario#resumen">
+          <span class="project-avatar">IT</span>
+          <span class="project-row-copy"><strong>Inventario de taller</strong><small>Control de stock, ubicaciones y movimientos</small><span class="row-meta">SD-APP-042 · Borrador v3 · hoy 09:21</span></span>
+          <span class="project-row-state"><span class="status-pill warning">En preparación</span><span class="row-open">Abrir <i class="bi bi-arrow-right"></i></span></span>
+        </a>
+        <a class="project-row" href="development-workspace.html?project=proveedores#resumen">
+          <span class="project-avatar is-green">CP</span>
+          <span class="project-row-copy"><strong>Catálogo de proveedores</strong><small>Contactos, categorías y condiciones comerciales</small><span class="row-meta">SD-APP-039 · Publicado v2 · ayer 18:40</span></span>
+          <span class="project-row-state"><span class="status-pill success">Solo tú</span><span class="row-open">Abrir <i class="bi bi-arrow-right"></i></span></span>
+        </a>
+        <a class="project-row" href="development-workspace.html?project=ruta#resumen">
+          <span class="project-avatar is-violet">RT</span>
+          <span class="project-row-copy"><strong>Ruta de reparto</strong><small>Planificación diaria de entregas y paradas</small><span class="row-meta">SD-APP-036 · Borrador v1 · 01 dic 12:10</span></span>
+          <span class="project-row-state"><span class="status-pill neutral">Borrador</span><span class="row-open">Abrir <i class="bi bi-arrow-right"></i></span></span>
+        </a>
+      </section>
+        <section class="project-list d-none" id="tab-libs" role="tabpanel" aria-labelledby="home-tab-libs" hidden>
+          <a class="project-row" href="preserved-builder.html?type=library&name=Tabla%20de%20inventario">
+            <span class="project-avatar">TB</span><span class="project-row-copy"><strong>Tabla de inventario</strong><small>Tabla reutilizable de stock y movimientos</small><span class="row-meta">SD-LIB-014 · v2 · 3 apps</span></span><span class="project-row-state"><span class="status-pill success">Publicada</span><span class="row-open">Abrir <i class="bi bi-arrow-right"></i></span></span>
+          </a>
+          <a class="project-row" href="preserved-builder.html?type=library&name=Formato%20de%20fechas">
+            <span class="project-avatar is-green">FF</span><span class="project-row-copy"><strong>Formato de fechas</strong><small>Fechas y zonas horarias consistentes</small><span class="row-meta">SD-LIB-011 · v1 · 6 apps</span></span><span class="project-row-state"><span class="status-pill success">Publicada</span><span class="row-open">Abrir <i class="bi bi-arrow-right"></i></span></span>
+          </a>
+        </section>
+        <section class="project-list d-none" id="tab-svc" role="tabpanel" aria-labelledby="home-tab-svc" hidden>
+          <a class="project-row" href="preserved-builder.html?type=service&name=Tasa%20de%20cambio">
+            <span class="project-avatar is-violet">TC</span><span class="project-row-copy"><strong>Tasa de cambio</strong><small>Consulta de tasa con token de acceso</small><span class="row-meta">SD-SVC-008 · v1 · 2 apps</span></span><span class="project-row-state"><span class="status-pill success">Activo</span><span class="row-open">Abrir <i class="bi bi-arrow-right"></i></span></span>
+          </a>
+        </section>
+      </div>
+
+      <aside class="home-side">
+        <section class="surface">
+          <div class="surface-head"><div><span class="eyebrow">GRUPOS</span><h2>Colecciones</h2></div><button class="text-btn" type="button">Nuevo</button></div>
+          <ul class="group-list">
+            <li><span class="group-dot"></span><strong>Operaciones</strong><span>2</span></li>
+            <li><span class="group-dot is-green"></span><strong>Comercial</strong><span>1</span></li>
+            <li><span class="group-dot is-violet"></span><strong>Sin grupo</strong><span>0</span></li>
+          </ul>
+        </section>
+        <section class="surface">
+          <div class="surface-head"><div><span class="eyebrow">CATÁLOGO</span><h2>Para empezar</h2></div><button class="text-btn" type="button">Explorar</button></div>
+          <p class="side-note">Añade una app publicada como punto de partida. Conserva su origen y podrás actualizarla.</p>
+          <button class="ghost-btn full" type="button" id="home-catalog">Ver catálogo <i class="bi bi-arrow-up-right"></i></button>
+        </section>
+      </aside>
+    </div>
+    <p id="home-no-results" class="catalog-empty d-none" role="status">No hay resultados con esa búsqueda.</p>
+  </main>
+  <div id="home-toast" class="proto-toast d-none" role="status" aria-live="polite"></div>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const toggle = document.getElementById('theme-toggle');
+      let theme = 'light';
+      try { theme = localStorage.getItem('sd-proto-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (error) {}
+      const apply = (mode) => {
+        root.setAttribute('data-theme', mode);
+        const icon = toggle.querySelector('i');
+        if (icon) icon.className = mode === 'dark' ? 'bi bi-sun' : 'bi bi-moon-stars';
+        toggle.setAttribute('aria-pressed', mode === 'dark' ? 'true' : 'false');
+        try { localStorage.setItem('sd-proto-theme', mode); } catch (error) {}
+      };
+      apply(theme);
+      toggle.addEventListener('click', () => apply(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+      const tabs = Array.from(document.querySelectorAll('.home-tab'));
+      const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+      const title = document.getElementById('home-title');
+      const crumb = document.getElementById('home-crumb');
+      const lede = document.getElementById('home-lede');
+      const search = document.getElementById('home-search-input');
+      const primary = document.getElementById('home-new');
+      const importer = document.getElementById('home-import');
+      const noResults = document.getElementById('home-no-results');
+      const toast = document.getElementById('home-toast');
+      let currentTab = 'tab-projects';
+      const sections = {
+        'tab-projects': { title: 'Tus proyectos', crumb: 'Proyectos', lede: 'Un lugar para cada idea, librería y servicio. Elige un expediente para abrirlo en su mesa.', search: 'Buscar proyectos…', primary: 'Nuevo proyecto', importLabel: 'Importar', hash: 'proyectos' },
+        'tab-libs': { title: 'Tus librerías', crumb: 'Librerías', lede: 'Piezas reutilizables que varias apps comparten. Abre una para revisar su builder actual.', search: 'Buscar librerías…', primary: 'Nueva librería', importLabel: 'Importar librería', hash: 'librerias' },
+        'tab-svc': { title: 'Tus servicios', crumb: 'Servicios', lede: 'APIs y servicios conectados. Su builder actual se conserva en el detalle.', search: 'Buscar servicios…', primary: 'Nuevo servicio', importLabel: 'Importar servicio', hash: 'servicios' },
+      };
+      function notifyHome(message) {
+        toast.textContent = message;
+        toast.classList.remove('d-none');
+        clearTimeout(notifyHome.timer);
+        notifyHome.timer = setTimeout(() => toast.classList.add('d-none'), 3000);
+      }
+      function filterActive() {
+        const active = panels.find((panel) => !panel.hidden);
+        if (!active) return;
+        const words = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+        const rows = Array.from(active.querySelectorAll('.project-row'));
+        let visible = 0;
+        rows.forEach((row) => {
+          const match = words.every((word) => row.textContent.toLowerCase().includes(word));
+          row.classList.toggle('d-none', !match);
+          if (match) visible += 1;
+        });
+        noResults.classList.toggle('d-none', !(words.length && !visible));
+      }
+      function showTab(id) {
+        currentTab = sections[id] ? id : 'tab-projects';
+        const meta = sections[currentTab];
+        tabs.forEach((tab) => {
+          const active = tab.getAttribute('aria-controls') === id;
+          tab.classList.toggle('is-active', active);
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+          tab.tabIndex = active ? 0 : -1;
+        });
+        panels.forEach((panel) => {
+          const active = panel.id === id;
+          panel.classList.toggle('d-none', !active);
+          panel.hidden = !active;
+        });
+        title.textContent = meta.title;
+        crumb.textContent = meta.crumb;
+        lede.textContent = meta.lede;
+        search.placeholder = meta.search;
+        search.setAttribute('aria-label', meta.search);
+        primary.textContent = meta.primary;
+        importer.textContent = meta.importLabel;
+        search.value = '';
+        filterActive();
+        try { history.replaceState(null, '', '#' + meta.hash); } catch (error) { /* file:// */ }
+      }
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => showTab(tab.getAttribute('aria-controls')));
+        tab.addEventListener('keydown', (event) => {
+          const index = tabs.indexOf(tab);
+          let next = -1;
+          if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % tabs.length;
+          else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index - 1 + tabs.length) % tabs.length;
+          else if (event.key === 'Home') next = 0;
+          else if (event.key === 'End') next = tabs.length - 1;
+          if (next < 0) return;
+          event.preventDefault();
+          const target = tabs[next];
+          showTab(target.getAttribute('aria-controls'));
+          target.focus();
+        });
+      });
+      search.addEventListener('input', filterActive);
+      primary.addEventListener('click', () => notifyHome(`${sections[currentTab].primary}: acción simulada en el prototipo.`));
+      importer.addEventListener('click', () => notifyHome('Importación: acción simulada en el prototipo.'));
+      document.getElementById('home-catalog')?.addEventListener('click', () => notifyHome('Catálogo: se abre desde la consola actual.'));
+      showTab(location.hash === '#librerias' ? 'tab-libs' : location.hash === '#servicios' ? 'tab-svc' : 'tab-projects');
+      document.querySelector('.skip-link')?.addEventListener('click', (event) => {
+        event.preventDefault();
+        const main = document.getElementById('home-main');
+        if (main) { main.setAttribute('tabindex', '-1'); main.focus(); }
+      });
+    })();
+  </script>
+</body>
+</html>

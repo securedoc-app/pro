@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecureDoc · Builder conservado · Prototipo Fase 0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="development-workspace.css">
+</head>
+<body>
+  <a class="skip-link" href="#builder-main">Saltar al contenido</a>
+  <div class="prototype-flag"><span>FASE 0</span> Prototipo no productivo · Builder actual conservado</div>
+  <header class="topbar"><div class="brand"><span class="brand-mark">SD</span><span class="brand-copy"><strong>SecureDoc</strong><small>Desarrollo</small></span></div><div class="breadcrumb"><a href="development-home.html">Desarrollo</a><i class="bi bi-chevron-right"></i><strong id="crumb-name">Builder</strong></div><div class="top-actions"><a class="quiet-btn" href="development-home.html"><i class="bi bi-arrow-left"></i><span>Volver</span></a></div></header>
+  <main class="home-shell" id="builder-main">
+    <div class="home-head"><div><span class="eyebrow" id="builder-kind">BUILDER</span><h1 id="builder-name">Builder</h1><p class="lede">Este builder se conserva tal como está. La Fase 0 solo define su punto de entrada y su lugar en el home.</p></div><div class="title-actions"><span class="status-pill success">Conservado</span><button class="primary-btn" type="button">Guardar cambios</button></div></div>
+    <div class="home-tabs" role="tablist" aria-label="Fases del builder" id="builder-tabs">
+      <button class="home-tab is-active" type="button" role="tab" aria-selected="true" data-tab="one">Planificar</button>
+      <button class="home-tab" type="button" role="tab" aria-selected="false" data-tab="two">Construir</button>
+      <button class="home-tab" type="button" role="tab" aria-selected="false" data-tab="three">Entregar</button>
+    </div>
+    <div class="builder-panel" data-panel="one">
+      <div class="plan-layout">
+        <section class="form-sheet">
+          <div class="sheet-head"><span class="step-badge">01</span><div><span class="eyebrow">DEFINICIÓN</span><h2>Qué resuelve</h2><p>El builder actual mantiene su formulario.</p></div></div>
+          <label class="field"><span>Nombre</span><input id="builder-field-name" value="Tabla de inventario"></label>
+          <label class="field"><span>Uso</span><textarea rows="3">Tabla reutilizable para stock, ubicaciones y movimientos.</textarea></label>
+          <div class="action-bar"><span><i class="bi bi-check2-circle"></i>Guardado</span><span class="secondary-note">Builder existente</span></div>
+        </section>
+        <aside class="context-card"><span class="eyebrow">QUÉ SE CONSERVA</span><h3 class="context-title">Sin regresiones</h3><p>Las fases, campos, prompts y acciones del builder actual siguen aquí. La mesa nueva no las absorbe.</p></aside>
+      </div>
+    </div>
+    <div class="builder-panel d-none" data-panel="two"><section class="code-card"><div class="code-head"><span class="code-file"><i class="bi bi-filetype-html"></i>libreria.html</span></div><pre class="code-view"><code><span class="ln">1</span><span class="comment">&lt;!-- El editor de la librería se conserva --&gt;</span>
+<span class="ln">2</span><span class="tag">&lt;table</span> <span class="attr">class</span>=<span class="str">"inventory"</span><span class="tag">&gt;</span>…<span class="tag">&lt;/table&gt;</span></code></pre></section></div>
+    <div class="builder-panel d-none" data-panel="three"><section class="surface launch-card"><div class="surface-head"><div><span class="eyebrow">ENTREGA</span><h2>Publicar librería</h2></div><span class="status-pill warning">Sin publicar</span></div><p class="secondary-note">Versión, artefactos y publicación se conservan en el builder actual.</p></section></div>
+    <div class="builder-service d-none">
+      <div class="home-tabs" role="tablist" aria-label="Fases del servicio">
+        <button class="home-tab is-active" type="button" role="tab" aria-selected="true" data-service-tab="define">Definir</button>
+        <button class="home-tab" type="button" role="tab" aria-selected="false" data-service-tab="review">Revisar</button>
+        <button class="home-tab" type="button" role="tab" aria-selected="false" data-service-tab="access">Acceso</button>
+      </div>
+      <section class="surface sd-section" data-service-panel="define"><p class="eyebrow">DEFINIR</p><h2 class="context-title">Documentación del servicio</h2><p class="secondary-note">Nombre, propósito y documentación. El builder actual conserva estos campos.</p><label class="field"><span>Nombre</span><input id="service-name" value="Tasa de cambio"></label></section>
+      <section class="surface sd-section d-none" data-service-panel="review"><p class="eyebrow">REVISAR</p><h2 class="context-title">Lo que propone la IA</h2><p class="secondary-note">Revisión de documentación y contrato. Se conserva el flujo actual.</p></section>
+      <section class="surface sd-section d-none" data-service-panel="access"><p class="eyebrow">ACCESO</p><h2 class="context-title">Público o token</h2><p class="secondary-note">El builder de servicios mantiene la elección de acceso y su token.</p></section>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const type = params.get('type') === 'service' ? 'service' : 'library';
+      const name = params.get('name') || (type === 'service' ? 'Tasa de cambio' : 'Tabla de inventario');
+      document.getElementById('builder-name').textContent = name;
+      document.getElementById('crumb-name').textContent = name;
+      document.getElementById('builder-field-name').value = name;
+      const serviceName = document.getElementById('service-name');
+      if (serviceName) serviceName.value = name;
+      document.getElementById('builder-kind').textContent = type === 'service' ? 'SERVICIO' : 'LIBRERÍA';
+      if (type === 'service') {
+        document.getElementById('builder-tabs').classList.add('d-none');
+        document.querySelectorAll('.builder-panel').forEach((p) => p.classList.add('d-none'));
+        document.querySelector('.builder-service').classList.remove('d-none');
+        document.querySelector('.builder-service .home-tab').textContent = 'Definir';
+      }
+      const tabs = Array.from(document.querySelectorAll('#builder-tabs .home-tab'));
+      const panels = Array.from(document.querySelectorAll('.builder-panel'));
+      tabs.forEach((tab) => tab.addEventListener('click', () => {
+        tabs.forEach((t) => { t.classList.toggle('is-active', t === tab); t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+        panels.forEach((p) => { const on = p.dataset.panel === tab.dataset.tab; p.classList.toggle('d-none', !on); });
+      }));
+      document.querySelectorAll('[data-service-tab]').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('[data-service-tab]').forEach((item) => {
+            const active = item === tab;
+            item.classList.toggle('is-active', active);
+            item.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          document.querySelectorAll('[data-service-panel]').forEach((panel) => {
+            panel.classList.toggle('d-none', panel.dataset.servicePanel !== tab.dataset.serviceTab);
+          });
+        });
+      });
+      document.querySelector('.skip-link')?.addEventListener('click', (event) => { event.preventDefault(); const main = document.getElementById('builder-main'); main.setAttribute('tabindex','-1'); main.focus(); });
+    })();
+  </script>
+</body>
+</html>
