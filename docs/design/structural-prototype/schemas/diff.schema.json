@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://securedoc.local/schemas/diff.v1.json",
+  "title": "Semantic diff",
+  "type": "object",
+  "required": ["changeId", "spec", "code"],
+  "properties": { "changeId": {"type":"string"}, "spec": {"type":"object"}, "code": {"type":"object"} },
+  "additionalProperties": false
+}
