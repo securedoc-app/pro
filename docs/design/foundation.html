@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecureDoc · Fundación Fase 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../../css/sd-tokens.css">
+  <link rel="stylesheet" href="../../css/sd-base.css">
+  <link rel="stylesheet" href="../../css/sd-components.css">
+  <link rel="stylesheet" href="foundation.css">
+</head>
+<body class="sd-root" data-sd-theme="light">
+  <a class="sd-skip" href="#foundation-main">Saltar al contenido</a>
+  <div class="proto-flag"><span>FASE 1</span> Fundación no productiva · tokens y componentes</div>
+  <header class="demo-top">
+    <div><strong>SecureDoc</strong><span class="sd-meta">Fundación</span></div>
+    <div class="sd-actions"><a class="sd-btn" href="development-workspace.html"><i class="bi bi-arrow-left"></i> Ver prototipo</a><button class="sd-btn" type="button" id="theme">Tema oscuro</button></div>
+  </header>
+
+  <main class="demo-main" id="foundation-main">
+    <header class="demo-head">
+      <p class="sd-kicker">FASE 1 · SISTEMA</p>
+      <h1 class="sd-title sd-title-lg">Una base, no otra piel.</h1>
+      <p class="sd-lede">Tokens semánticos y componentes con prefijo <code>sd-</code>. La mesa nueva los usará; la app legacy conserva Bootswatch. Sin variables globales de Bootstrap.</p>
+    </header>
+
+    <section class="demo-section">
+      <div class="sd-section-head"><div><p class="sd-kicker">TOKENS</p><h2 class="sd-section-title">Color, espacio y tipo</h2></div></div>
+      <div class="swatches">
+        <div class="swatch"><span style="background:var(--sd-color-brand)"></span><strong>brand</strong><small>--sd-color-brand</small></div>
+        <div class="swatch"><span style="background:var(--sd-color-success)"></span><strong>success</strong><small>--sd-color-success</small></div>
+        <div class="swatch"><span style="background:var(--sd-color-warning)"></span><strong>warning</strong><small>--sd-color-warning</small></div>
+        <div class="swatch"><span style="background:var(--sd-color-danger)"></span><strong>danger</strong><small>--sd-color-danger</small></div>
+        <div class="swatch"><span style="background:var(--sd-color-surface);border:1px solid var(--sd-color-line)"></span><strong>surface</strong><small>--sd-color-surface</small></div>
+        <div class="swatch"><span style="background:var(--sd-color-ink)"></span><strong>ink</strong><small>--sd-color-ink</small></div>
+      </div>
+      <div class="demo-row">
+        <div><span class="sd-meta">Espaciado</span><div class="space-scale"><i style="width:4px"></i><i style="width:8px"></i><i style="width:12px"></i><i style="width:16px"></i><i style="width:24px"></i><i style="width:32px"></i></div></div>
+        <div><span class="sd-meta">Tipografía</span><p class="type-sample">Inter · 14/1.5 · títulos 36–44</p></div>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <div class="sd-section-head"><div><p class="sd-kicker">ACCIONES</p><h2 class="sd-section-title">Botones y estados</h2></div></div>
+      <div class="sd-actions"><button class="sd-btn sd-btn--primary" type="button">Acción primaria</button><button class="sd-btn" type="button">Secundaria</button><button class="sd-btn sd-btn--ghost" type="button">Texto</button><button class="sd-btn sd-btn--danger" type="button">Peligro</button><button class="sd-btn" type="button" disabled>Deshabilitada</button></div>
+      <div class="sd-actions" style="margin-top:12px"><span class="sd-status sd-status--neutral">Neutral</span><span class="sd-status sd-status--success"><i class="bi bi-check2"></i>Completo</span><span class="sd-status sd-status--warning">Pendiente</span><span class="sd-status sd-status--danger">Error</span></div>
+    </section>
+
+    <div class="demo-grid">
+      <section class="sd-surface sd-section">
+        <div class="sd-section-head"><div><p class="sd-kicker">SUPERFICIE</p><h2 class="sd-section-title">Datos del expediente</h2></div><span class="sd-status sd-status--success">Listo</span></div>
+        <dl class="sd-data-list"><div class="sd-data-row"><dt>Código</dt><dd class="sd-mono">SD-APP-042</dd></div><div class="sd-data-row"><dt>Versión</dt><dd>3 · borrador</dd></div><div class="sd-data-row"><dt>Propietario</dt><dd>Tú</dd></div></dl>
+        <div class="sd-actions" style="margin-top:12px"><button class="sd-btn sd-btn--primary" type="button">Continuar</button><button class="sd-btn sd-btn--ghost" type="button">Detalles</button></div>
+      </section>
+      <section class="sd-surface sd-section">
+        <p class="sd-kicker">FORMULARIO</p>
+        <label class="sd-field"><span class="sd-field-label">Nombre</span><input class="sd-input" value="Inventario de taller"></label>
+        <label class="sd-field"><span class="sd-field-label">Definición</span><textarea class="sd-textarea">Controlar entradas y salidas sin hojas sueltas.</textarea><span class="sd-help">El autosave es estado, no un botón extra.</span></label>
+      </section>
+    </div>
+
+    <section class="demo-grid">
+      <section class="sd-surface">
+        <div class="sd-empty"><span class="sd-empty-icon"><i class="bi bi-folder2-open"></i></span><h2 class="sd-empty-title">Sin proyectos todavía</h2><p class="sd-empty-copy">Crea una app, importa un HTML o empieza desde el catálogo.</p><div class="sd-actions"><button class="sd-btn sd-btn--primary" type="button">Nuevo proyecto</button></div></div>
+      </section>
+      <section class="sd-surface">
+        <div class="sd-empty sd-empty--error"><span class="sd-empty-icon"><i class="bi bi-cloud-slash"></i></span><h2 class="sd-empty-title">No pudimos cargar</h2><p class="sd-empty-copy">Revisa la conexión. Tus datos siguen intactos.</p><button class="sd-btn" type="button">Reintentar</button></div>
+      </section>
+    </section>
+
+    <section class="demo-grid">
+      <section class="sd-surface sd-section">
+        <p class="sd-kicker">TABS</p>
+        <div class="sd-tabs" role="tablist"><button class="sd-tab" role="tab" aria-selected="true">Proyectos</button><button class="sd-tab" role="tab" aria-selected="false">Librerías</button><button class="sd-tab" role="tab" aria-selected="false">Servicios</button></div>
+        <p class="sd-lede">El tab activo siempre se ve y se anuncia.</p>
+      </section>
+      <section class="sd-surface sd-section demo-seal-card">
+        <div class="sd-seal">SD-APP-042<br><strong>BORRADOR</strong><br>v3</div>
+        <div><p class="sd-kicker">SELLO</p><h2 class="sd-section-title">Identidad del expediente</h2><p class="sd-meta">Cambia a PUBLICADO cuando se confirma la entrega.</p></div>
+      </section>
+    </section>
+
+    <section class="demo-section">
+      <p class="sd-kicker">DIÁLOGO</p>
+      <div class="sd-dialog"><h2 class="sd-dialog-title">Publicar versión 3</h2><p class="sd-dialog-copy">Esta acción crea una versión nueva. El borrador anterior queda intacto.</p><div class="sd-dialog-actions"><button class="sd-btn" type="button">Cancelar</button><button class="sd-btn sd-btn--primary" type="button">Confirmar publicación</button></div></div>
+    </section>
+  </main>
+  <script>
+    (() => {
+      const body = document.body;
+      const button = document.getElementById('theme');
+      function apply(mode) {
+        body.setAttribute('data-sd-theme', mode);
+        button.textContent = mode === 'dark' ? 'Tema claro' : 'Tema oscuro';
+        button.setAttribute('aria-pressed', mode === 'dark' ? 'true' : 'false');
+      }
+      apply('light');
+      button.addEventListener('click', () => apply(body.getAttribute('data-sd-theme') === 'dark' ? 'light' : 'dark'));
+    })();
+  </script>
+</body>
+</html>
