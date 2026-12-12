@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://securedoc-broker.securedoc-app.workers.dev; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>SecureDoc · Migración piloto</title>
+  <link rel="stylesheet" href="../css/sd-tokens.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="sd-root" data-theme="paper">
+  <main class="main" style="max-width:860px">
+    <p class="eyebrow">SECUREDOC NEXT · MIGRACIÓN PILOTO</p>
+    <h1>Una app.<br><em>Un commit.</em></h1>
+    <p class="muted" style="max-width:600px;margin-top:12px">Migra una sola app al workspace versionado. No escribe en Firebase, producción ni catálogo; solo crea el manifiesto y el código en GitHub.</p>
+    <section class="panel" style="margin-top:26px">
+      <div class="section-head"><div><p class="eyebrow">PILOTO</p><h2>App a migrar.</h2></div><span class="status" id="count">—</span></div>
+      <label class="field"><span>Selecciona una app con HTML de producción</span><select id="app-select" class="select"></select></label>
+      <div class="facts" id="preview"></div>
+      <label class="confirm" style="margin-top:18px"><input type="checkbox" id="confirm"> Confirmo que quiero escribir un commit en <code>securedoc-workspace</code>.</label>
+      <div class="modal-actions" style="padding:16px 0 0;border-top:1px solid var(--line);margin-top:16px">
+        <a class="button button-line" href="./">Volver a la shell</a>
+        <button class="button button-ink" type="button" id="migrate" disabled>Migrar app piloto ↗</button>
+      </div>
+      <p class="micro" id="status" role="status"></p>
+    </section>
+    <footer class="footer">SECUREDOC NEXT · MIGRACIÓN PILOTO · SIN ESCRITURAS EN FIREBASE</footer>
+  </main>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script type="module" src="./migrate.js"></script>
+</body>
+</html>
