@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://securedoc-broker.securedoc-app.workers.dev; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>SecureDoc · Migración por lotes</title>
+  <link rel="stylesheet" href="../css/sd-tokens.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="sd-root" data-theme="paper">
+  <main class="main" style="max-width:860px">
+    <p class="eyebrow">SECUREDOC NEXT · LOTE 1</p>
+    <h1>Tres apps.<br><em>Un workspace.</em></h1>
+    <p class="muted" style="max-width:600px;margin-top:12px">Migra hasta tres apps al workspace y crea su puntero. No crea releases ni publica catálogo.</p>
+    <section class="panel" style="margin-top:26px">
+      <div class="section-head"><div><p class="eyebrow">SELECCIÓN</p><h2>Apps pendientes.</h2></div><span class="status" id="count">—</span></div>
+      <div id="apps" class="batch-list"></div>
+      <div class="modal-actions" style="padding:16px 0 0;border-top:1px solid var(--line);margin-top:16px">
+        <a class="button button-line" href="./">Volver a la shell</a>
+        <button class="button button-ink" type="button" id="run" disabled>Migrar lote ↗</button>
+      </div>
+      <p class="micro" id="status" role="status"></p>
+    </section>
+    <footer class="footer">SECUREDOC NEXT · LOTE 1 · SIN RELEASES NI CATÁLOGO</footer>
+  </main>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script type="module" src="./batch.js"></script>
+</body>
+</html>
