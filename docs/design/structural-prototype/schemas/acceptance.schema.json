@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://securedoc.local/schemas/acceptance.v1.json",
+  "title": "SecureDoc change acceptance",
+  "type": "object",
+  "required": ["changeId", "checks", "result"],
+  "properties": {
+    "changeId": { "type": "string" },
+    "checks": { "type": "array", "items": { "type": "object", "required": ["id", "status"], "properties": { "id": { "type": "string" }, "status": { "enum": ["pass", "fail", "skip"] }, "evidence": { "type": "string" } } } },
+    "result": { "enum": ["accepted", "rejected"] }
+  },
+  "additionalProperties": false
+}
