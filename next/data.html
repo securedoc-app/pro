@@ -1,0 +1,12 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://securedoc-broker.securedoc-app.workers.dev; font-src 'self' data:; object-src 'none'; base-uri 'self'">
+<title>SecureDoc · Datos del usuario</title><link rel="stylesheet" href="../css/sd-tokens.css"><link rel="stylesheet" href="./styles.css"></head>
+<body class="sd-root" data-theme="paper"><main class="main" style="max-width:760px">
+<p class="eyebrow">SECUREDOC NEXT · DATOS DEL TENANT</p><h1>Tu Firebase.<br><em>Tu llave.</em></h1>
+<p class="muted">La frase se usa solo en tu navegador para descifrar la configuración. No se envía al broker.</p>
+<section class="panel" style="margin-top:20px">
+<label class="field"><span>Frase de encriptado</span><input id="phrase" class="select" type="password" autocomplete="off"></label>
+<div class="modal-actions" style="padding-top:12px;border-top:1px solid var(--line)"><button class="button button-ink" id="open">Abrir datos</button></div>
+<dl class="facts" id="facts" style="margin-top:14px"></dl><p class="micro" id="status"></p></section>
+<footer class="footer">SOLO LECTURA · CONFIGURACIÓN DESCIFRADA EN EL NAVEGADOR</footer></main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="../js/firebase-config.js"></script><script src="../js/crypto.js"></script><script src="../js/user-firebase.js"></script><script type="module" src="./data.js"></script></body></html>
