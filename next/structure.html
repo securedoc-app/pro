@@ -1,0 +1,9 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://securedoc-broker.securedoc-app.workers.dev; font-src 'self' data:; object-src 'none'; base-uri 'self'">
+<title>SecureDoc · Estructura</title><link rel="stylesheet" href="../css/sd-tokens.css"><link rel="stylesheet" href="./styles.css"></head>
+<body class="sd-root" data-theme="paper"><main class="main" style="max-width:980px">
+<p class="eyebrow">SECUREDOC NEXT · OBSERVABILIDAD</p><h1>La estructura.<br><em>En vivo.</em></h1>
+<p class="muted">Centro, GitHub y Firebase de cada tenant. Solo lectura. Se actualiza cada 30 segundos.</p>
+<section class="panel" style="margin-top:22px"><div class="section-head"><div><p class="eyebrow">MAPA ANIDADO</p><h2>Planos y tenants.</h2></div><span class="status" id="updated">—</span></div><div id="tree" class="structure-tree"></div><p class="micro" id="status" role="status" aria-live="polite"></p></section>
+<footer class="footer">SOLO LECTURA · CENTRO → GITHUB → FIREBASE</footer></main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="../js/firebase-config.js"></script><script type="module" src="./structure.js"></script></body></html>
