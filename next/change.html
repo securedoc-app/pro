@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://securedoc-broker.securedoc-app.workers.dev https://www.gstatic.com; font-src 'self' data:; object-src 'none'; base-uri 'self'">
+<title>SecureDoc · Cambio</title><link rel="stylesheet" href="../css/sd-tokens.css"><link rel="stylesheet" href="./styles.css"></head>
+<body class="sd-root" data-theme="paper"><main class="main" style="max-width:860px">
+<p class="eyebrow">SECUREDOC NEXT · ETAPA 3</p><h1>Un cambio.<br><em>Con diff.</em></h1>
+<p class="muted">Edita el README de Tetris bajo lock. Sin IA todavía.</p>
+<section class="panel" style="margin-top:20px">
+<label class="field"><span>Prompt</span><input id="prompt" class="select" value="Nota de release"></label>
+<label class="field"><span>README</span><textarea id="content" class="select" style="min-height:180px;padding:10px"></textarea></label>
+<div class="modal-actions" style="padding-top:12px;border-top:1px solid var(--line)">
+<button class="button button-line" id="lock" disabled>Adquirir lock</button>
+<button class="button button-line" id="propose" disabled>Ver diff</button>
+<button class="button button-ink" id="apply" disabled>Aplicar cambio</button>
+<button class="button button-ink" id="release" disabled>Crear release</button></div>
+<pre class="dry-run-output" id="out" hidden></pre><p class="micro" id="status"></p></section>
+<footer class="footer">ETAPA 3 · LOCK · DIFF · RELEASE</footer></main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="../js/firebase-config.js"></script><script type="module" src="./change.js"></script></body></html>
