@@ -1,0 +1,24 @@
+/* Página de demostración. No es parte del sistema. */
+body{margin:0;min-height:100vh}
+.demo-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 28px;border-bottom:1px solid var(--sd-color-line);background:var(--sd-color-surface)}
+.demo-top>div:first-child{display:flex;align-items:center;gap:10px}
+.demo-top strong{font-size:13px;letter-spacing:-.02em}
+.proto-flag{display:flex;align-items:center;justify-content:center;gap:9px;min-height:30px;background:#12151c;color:#fff;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.proto-flag span{padding:2px 7px;border:1px solid rgba(255,255,255,.35);border-radius:999px;font-size:9px;font-weight:800}
+.demo-main{max-width:1080px;margin:0 auto;padding:36px 28px 64px}
+.demo-head{max-width:720px;margin-bottom:28px}
+.demo-head code{font-family:var(--sd-font-mono);font-size:.9em}
+.demo-section{margin-bottom:24px}
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.demo-row{display:flex;gap:40px;flex-wrap:wrap;margin-top:16px}
+.space-scale{display:flex;align-items:flex-end;gap:5px;margin-top:7px}
+.space-scale i{display:block;height:20px;background:var(--sd-color-brand-soft);border:1px solid var(--sd-color-brand);border-radius:2px}
+.type-sample{margin:5px 0 0;font-size:14px}
+.swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.swatch{display:flex;flex-direction:column;gap:3px;padding:9px;border:1px solid var(--sd-color-line);border-radius:var(--sd-radius-sm);background:var(--sd-color-surface)}
+.swatch>span{display:block;height:32px;border-radius:5px}
+.swatch strong{font-size:11px;margin-top:3px}
+.swatch small{font-family:var(--sd-font-mono);font-size:8px;color:var(--sd-color-muted)}
+.demo-seal-card{display:flex;align-items:center;gap:16px}
+.demo-seal-card .sd-seal{flex:none;margin:0}
+@media (max-width:700px){.demo-top{padding:12px 16px}.demo-main{padding:24px 16px 40px}.demo-grid{grid-template-columns:1fr}.swatches{grid-template-columns:1fr 1fr}.demo-top .sd-btn{font-size:10px;padding:0 8px}.demo-seal-card{align-items:flex-start}}
