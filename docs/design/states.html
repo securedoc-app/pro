@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecureDoc · Estados · Prototipo Fase 0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="development-workspace.css">
+</head>
+<body>
+  <a class="skip-link" href="#states-main">Saltar al contenido</a>
+  <div class="prototype-flag"><span>FASE 0</span> Prototipo no productivo · Estados de la mesa</div>
+  <header class="topbar"><div class="brand"><span class="brand-mark">SD</span><span class="brand-copy"><strong>SecureDoc</strong><small>Desarrollo</small></span></div><div class="breadcrumb"><span>Desarrollo</span><i class="bi bi-chevron-right"></i><strong>Estados</strong></div><div class="top-actions"><button class="icon-btn" type="button" id="theme-toggle" aria-label="Cambiar tema"><i class="bi bi-moon-stars"></i></button><a class="quiet-btn" href="development-home.html"><i class="bi bi-arrow-left"></i><span>Volver</span></a></div></header>
+  <main class="home-shell" id="states-main">
+    <div class="home-head"><div><span class="eyebrow">SISTEMA</span><h1>Estados, no excusas.</h1><p class="lede">Los casos que el happy path no muestra. Todos comparten tokens, foco y lenguaje.</p></div></div>
+    <div class="states-grid">
+      <section class="surface state-block">
+        <span class="eyebrow">HOME · VACÍO</span>
+        <div class="state-empty"><i class="bi bi-folder2-open"></i><h2>Sin proyectos todavía</h2><p>Crea una app desde cero, importa un HTML o empieza desde el catálogo.</p><div><button class="primary-btn" type="button">Nuevo proyecto</button><button class="ghost-btn" type="button">Ver catálogo</button></div></div>
+      </section>
+      <section class="surface state-block">
+        <span class="eyebrow">HOME · CARGANDO</span>
+        <div class="state-loading"><span class="spinner"></span><strong>Cargando tus proyectos…</strong><span>Esto no bloquea el resto de la consola.</span></div>
+      </section>
+      <section class="surface state-block is-error">
+        <span class="eyebrow">HOME · ERROR</span>
+        <div class="state-empty"><i class="bi bi-cloud-slash"></i><h2>No pudimos cargar Desarrollo</h2><p>Revisa la conexión. Tus datos siguen intactos.</p><button class="ghost-btn" type="button">Reintentar</button></div>
+      </section>
+      <section class="surface state-block is-warning">
+        <span class="eyebrow">CONSTRUIR · CÓDIGO STALE</span>
+        <div class="state-empty"><i class="bi bi-clock-history"></i><h2>Hay una versión más reciente</h2><p>El código de esta mesa no coincide con la última guardada. Recarga antes de probar.</p><button class="primary-btn" type="button">Traer última versión</button></div>
+      </section>
+      <section class="surface state-block is-error">
+        <span class="eyebrow">CONSTRUIR · VALIDACIÓN</span>
+        <div class="state-empty"><i class="bi bi-braces-asterisk"></i><h2>El HTML tiene un error</h2><p>Línea 42: falta cerrar <code>&lt;main&gt;</code>. La entrega está bloqueada hasta corregirlo.</p><button class="ghost-btn" type="button">Ir al error</button></div>
+      </section>
+      <section class="surface state-block is-error">
+        <span class="eyebrow">CONSTRUIR · PRUEBA FALLIDA</span>
+        <div class="state-empty"><i class="bi bi-x-octagon"></i><h2>La prueba falló</h2><p>La app no pudo leer los datos de prueba. Revisa la consola y vuelve a intentarlo.</p><button class="ghost-btn" type="button">Ver consola</button></div>
+      </section>
+      <section class="surface state-block is-success">
+        <span class="eyebrow">ENTREGAR · PUBLICADO</span>
+        <div class="state-empty"><div class="seal published">SD-APP-042<br><strong>PUBLICADO</strong><br>v3</div><h2>Versión 3 publicada</h2><p>Solo tú. Puedes abrirla, compartir el enlace o preparar otra versión.</p><div><button class="primary-btn" type="button">Abrir app</button><button class="ghost-btn" type="button">Ver historial</button></div></div>
+      </section>
+      <section class="surface state-block">
+        <span class="eyebrow">ENTREGAR · SIN DESTINO</span>
+        <div class="state-empty"><i class="bi bi-signpost-split"></i><h2>Elige antes de publicar</h2><p>La versión está lista. Confirma si queda solo en tu cuenta o se comparte en el catálogo.</p><button class="primary-btn" type="button">Elegir destino</button></div>
+      </section>
+      <section class="surface state-block is-warning">
+        <span class="eyebrow">SIN CONEXIÓN</span>
+        <div class="state-empty"><i class="bi bi-wifi-off"></i><h2>Sin conexión</h2><p>Estás viendo una copia local. Podrás seguir leyendo, pero publicar y guardar esperan a que vuelvas.</p><button class="ghost-btn" type="button">Reintentar</button></div>
+      </section>
+      <section class="surface state-block is-error">
+        <span class="eyebrow">PROYECTO INEXISTENTE</span>
+        <div class="state-empty"><i class="bi bi-file-earmark-x"></i><h2>Este proyecto ya no existe</h2><p>Puede que se haya eliminado o que el enlace esté incompleto. Vuelve al home para elegir otro.</p><a class="ghost-btn" href="development-home.html">Volver a Desarrollo</a></div>
+      </section>
+      <section class="surface state-block is-warning">
+        <span class="eyebrow">BORRADOR SUCIO</span>
+        <div class="state-empty"><i class="bi bi-pencil-square"></i><h2>Cambios sin guardar</h2><p>Antes de salir, decide qué hacer con los cambios de esta mesa.</p><div><button class="primary-btn" type="button">Guardar y salir</button><button class="ghost-btn" type="button">Descartar</button></div></div>
+      </section>
+      <section class="surface state-block">
+        <span class="eyebrow">CONFIRMACIÓN</span>
+        <div class="state-empty"><i class="bi bi-shield-check"></i><h2>Confirmar publicación</h2><p>Versión 3 · Solo tu cuenta. Esta acción crea una versión nueva.</p><div><button class="primary-btn" type="button">Confirmar</button><button class="ghost-btn" type="button">Cancelar</button></div></div>
+      </section>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const toggle = document.getElementById('theme-toggle');
+      const apply = (mode) => {
+        root.setAttribute('data-theme', mode);
+        const icon = toggle.querySelector('i');
+        if (icon) icon.className = mode === 'dark' ? 'bi bi-sun' : 'bi bi-moon-stars';
+        toggle.setAttribute('aria-pressed', mode === 'dark' ? 'true' : 'false');
+        try { localStorage.setItem('sd-proto-states-theme', mode); } catch (error) {}
+      };
+      let theme = 'light';
+      try { theme = localStorage.getItem('sd-proto-states-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (error) {}
+      apply(theme);
+      toggle.addEventListener('click', () => apply(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+      document.querySelector('.skip-link')?.addEventListener('click', (event) => {
+        event.preventDefault();
+        const main = document.getElementById('states-main');
+        main.setAttribute('tabindex', '-1');
+        main.focus();
+      });
+    })();
+  </script>
+</body>
+</html>
