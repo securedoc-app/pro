@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://securedoc-broker.securedoc-app.workers.dev; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>SecureDoc · Rollback</title>
+  <link rel="stylesheet" href="../css/sd-tokens.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="sd-root" data-theme="paper">
+  <main class="main" style="max-width:760px">
+    <p class="eyebrow">SECUREDOC NEXT · ROLLBACK</p>
+    <h1>Volver a un release<br><em>sin borrar historia.</em></h1>
+    <p class="muted" style="max-width:560px;margin-top:12px">Mueve el puntero al release seleccionado. Los tags no se eliminan; el catálogo se restaura con los datos del release destino.</p>
+    <section class="panel" style="margin-top:26px">
+      <div class="section-head"><div><p class="eyebrow">TETRIS</p><h2>Release actual.</h2></div><span class="status" id="current">—</span></div>
+      <label class="field"><span>Volver a</span><select id="target" class="select" disabled></select></label>
+      <div class="modal-actions" style="padding:16px 0 0;border-top:1px solid var(--line);margin-top:16px">
+        <a class="button button-line" href="./">Volver a la shell</a>
+        <button class="button button-ink" type="button" id="rollback" disabled>Ejecutar rollback ↗</button>
+      </div>
+      <p class="micro" id="status" role="status"></p>
+    </section>
+    <footer class="footer">SECUREDOC NEXT · ROLLBACK · TAGS INMUTABLES</footer>
+  </main>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script type="module" src="./rollback.js"></script>
+</body>
+</html>
