@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecureDoc · Auditoría de temas</title>
+  <link id="theme-css" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/flatly/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../../css/sd-tokens.css">
+  <link rel="stylesheet" href="../../css/sd-base.css">
+  <link rel="stylesheet" href="../../css/sd-components.css">
+  <link rel="stylesheet" href="../../css/dev-pilot.css">
+</head>
+<body class="sd-root" data-sd-theme="light" style="margin:0;background:var(--sd-color-bg);min-height:100vh">
+  <main style="max-width:1000px;margin:0 auto;padding:28px">
+    <div class="sd-page-head">
+      <div class="sd-page-title"><span class="sd-page-icon"><i class="bi bi-palette"></i></span><div><h5>Auditoría de temas</h5><p class="sd-page-sub" id="theme-name">—</p></div></div>
+      <div class="sd-page-actions"><span class="sd-status sd-status--success">Componentes SecureDoc</span></div>
+    </div>
+    <div class="sd-item-card dev-project-card" style="height:92px;margin-bottom:10px">
+      <span class="dev-project-icon">EY</span>
+      <div class="dev-project-copy"><div class="dev-project-heading"><h6>Exploración y Producción</h6><span class="badge text-bg-success">Publicada</span></div><div class="dev-project-meta">exploracion · v3 · 08 dic 2026</div><div class="dev-project-desc-line"><span class="dev-project-desc">Una descripción suficientemente larga para comprobar el truncado y el contraste del texto secundario.</span><button class="dev-project-more">Ver más</button></div></div>
+      <div class="dev-project-action"><button class="btn btn-sm btn-primary">Abrir mesa</button></div>
+    </div>
+    <section class="sd-surface sd-section" style="margin-bottom:10px">
+      <span class="sd-kicker">FORMULARIO</span>
+      <label class="sd-field"><span class="sd-field-label">Nombre</span><input class="sd-input" value="Inventario de taller"></label>
+      <div class="sd-actions"><button class="sd-btn sd-btn--primary">Continuar</button><button class="sd-btn">Secundaria</button><span class="sd-status sd-status--warning">Pendiente</span></div>
+    </section>
+    <div class="sd-text-dialog" style="position:static;margin-top:4px"><div class="sd-text-dialog__head"><h2>Descripción completa</h2><button class="sd-btn">Cerrar</button></div><p>Texto de apoyo para comprobar contraste, superficie y bordes en cada tema.</p></div>
+  </main>
+  <script>
+    (() => {
+      const dark = new Set(['cyborg','darkly','quartz','slate','solar','superhero','vapor']);
+      const names = ['cerulean','cosmo','flatly','journal','litera','lumen','lux','materia','minty','morph','pulse','sandstone','simplex','sketchy','spacelab','united','yeti','zephyr','cyborg','darkly','quartz','slate','solar','superhero','vapor'];
+      const theme = new URLSearchParams(location.search).get('theme') || 'flatly';
+      const isDark = dark.has(theme);
+      document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+      document.body.dataset.sdTheme = isDark ? 'dark' : 'light';
+      document.getElementById('theme-css').href = `https://cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/${theme}/bootstrap.min.css`;
+      document.getElementById('theme-name').textContent = `${theme} · ${isDark ? 'oscuro' : 'claro'} · ${names.length} temas`;
+    })();
+  </script>
+</body>
+</html>
