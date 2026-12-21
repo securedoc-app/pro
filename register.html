@@ -1,0 +1,30 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://securedoc-broker.securedoc-app.workers.dev; font-src 'self' data:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<title>SecureDoc · Crear cuenta</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 fill=%22%23171914%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-size=%2236%22 text-anchor=%22middle%22 fill=%22%23f3f0e8%22%3ES%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="./css/sd-tokens.css"><link rel="stylesheet" href="./styles.css"></head>
+<body class="sd-root" data-theme="paper"><main class="main" style="max-width:760px">
+<p class="eyebrow">SECUREDOC NEXT · ALTA</p><h1>Crea tu cuenta.<br><em>Sin entregar tu token.</em></h1>
+<p class="muted">Tu frase maestra cifra tus datos y nunca se guarda. GitHub se conecta con la App; tu Firebase sigue siendo tuyo.</p>
+<section class="panel" style="margin-top:20px">
+<form id="reg-form" novalidate>
+<h2>1. Cuenta</h2>
+<div class="registration-row"><label class="field"><span>Nombre</span><input id="reg-name" class="select" maxlength="80" autocomplete="name" required></label><label class="field"><span>Usuario de GitHub</span><input id="reg-gh" class="select" maxlength="39" pattern="[A-Za-z0-9-]+" autocomplete="username" required></label></div>
+<div class="registration-row"><label class="field"><span>Correo</span><input id="reg-email" class="select" type="email" maxlength="254" autocomplete="email" required></label><label class="field"><span>Contraseña</span><input id="reg-password" class="select" type="password" maxlength="128" autocomplete="new-password" required></label></div>
+<label class="field"><span>Frase maestra</span><input id="reg-phrase" class="select" type="password" maxlength="256" autocomplete="off" required></label>
+<label class="field"><span>Repite la frase</span><input id="reg-phrase2" class="select" type="password" maxlength="256" autocomplete="off" required></label>
+<p class="micro">La contraseña es para entrar. La frase maestra es la que descifra tus apps y datos; no se puede recuperar.</p>
+<h2 style="margin-top:28px">2. Tu Firebase</h2>
+<p class="muted">Crea un proyecto en Firebase, activa Correo/contraseña y pega la configuración web. SecureDoc creará su propia cuenta de acceso y solo esa cuenta podrá leer tus reglas.</p>
+<div class="registration-row"><label class="field"><span>apiKey</span><input id="fb-apiKey" class="select" maxlength="255" autocomplete="off" required></label><label class="field"><span>authDomain</span><input id="fb-authDomain" class="select" maxlength="255" autocomplete="off" required></label></div>
+<div class="registration-row"><label class="field"><span>projectId</span><input id="fb-projectId" class="select" maxlength="100" autocomplete="off" required></label><label class="field"><span>appId</span><input id="fb-appId" class="select" maxlength="255" autocomplete="off" required></label></div>
+<div class="registration-row"><label class="field"><span>storageBucket</span><input id="fb-storageBucket" class="select" maxlength="255" autocomplete="off"></label><label class="field"><span>messagingSenderId</span><input id="fb-messagingSenderId" class="select" maxlength="255" autocomplete="off"></label></div>
+<p class="micro">Antes de verificar, en Firebase Console > Authentication activa <strong>Correo electrónico/contraseña</strong> y en Firestore > Reglas pega las reglas que aparecerán al verificar.</p>
+<button class="button button-line" id="fb-verify" type="button">Verificar acceso a Firebase</button>
+<div id="fb-rules-wrap" hidden><p class="micro" style="margin-top:14px"><strong>Reglas para Firestore.</strong> Pega esto en Firebase Console > Firestore > Reglas y pulsa Publicar. Después vuelve y pulsa «Verificar acceso» otra vez.</p><pre id="fb-rules" class="code-box"></pre></div>
+<p class="micro" id="fb-status" role="status" aria-live="polite"></p>
+<div class="modal-actions" style="padding-top:16px;border-top:1px solid var(--line)"><button class="button button-ink" id="reg-submit" type="submit" disabled>Crear cuenta</button><a class="button button-line" href="./login.html">Ya tengo cuenta</a></div>
+<p class="micro" id="reg-status" role="status" aria-live="polite"></p>
+</form>
+</section>
+<p class="micro">¿Prefieres la consola antigua? <a href="./legacy/" target="_blank" rel="noopener">Continuar allí</a>.</p>
+<footer class="footer">SECUREDOC NEXT · ALTA</footer></main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="./js/firebase-config.js"></script><script src="./js/crypto.js"></script><script src="./js/user-firebase.js"></script><script type="module" src="./register.js"></script></body></html>
