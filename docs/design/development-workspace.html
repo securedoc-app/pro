@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecureDoc · Mesa de Desarrollo · Prototipo Fase 0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="development-workspace.css">
+</head>
+<body>
+  <a class="skip-link" href="#stage">Saltar a la mesa de trabajo</a>
+  <div class="prototype-flag"><span>FASE 0</span> Prototipo no productivo · Mesa de Desarrollo</div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">SD</span>
+      <span class="brand-copy"><strong>SecureDoc</strong><small>Desarrollo</small></span>
+    </div>
+    <div class="breadcrumb"><a href="development-home.html">Desarrollo</a><i class="bi bi-chevron-right"></i><strong data-bind="name">Inventario de taller</strong></div>
+    <div class="top-actions">
+      <button class="quiet-btn" type="button" aria-label="Ver historial"><i class="bi bi-arrow-counterclockwise"></i><span>Historial</span></button>
+      <button class="icon-btn" type="button" id="theme-toggle" aria-label="Cambiar tema"><i class="bi bi-moon-stars"></i></button>
+      <button class="avatar" type="button" aria-label="Cuenta">FS</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="rail" aria-label="Navegación del proyecto">
+      <div class="project-switcher">
+        <div class="project-label">Proyecto activo</div>
+        <button class="project-select" type="button" aria-label="Cambiar de proyecto">
+          <span><strong data-bind="name">Inventario de taller</strong><small id="project-code">SD-APP-042 · Borrador</small></span>
+          <i class="bi bi-chevron-expand"></i>
+        </button>
+      </div>
+
+      <nav class="stages" aria-label="Etapas del proyecto">
+        <button class="stage-link is-active" type="button" data-stage="overview" aria-current="step">
+          <span class="stage-number">00</span><span class="stage-copy"><strong>Resumen</strong><small>Estado y siguiente paso</small></span>
+        </button>
+        <button class="stage-link" type="button" data-stage="plan">
+          <span class="stage-number">01</span><span class="stage-copy"><strong>Planificar</strong><small>Definición y decisiones</small></span><span class="stage-state">✓</span>
+        </button>
+        <button class="stage-link" type="button" data-stage="build">
+          <span class="stage-number">02</span><span class="stage-copy"><strong>Construir</strong><small>Código y prueba</small></span><span class="stage-state">✓</span>
+        </button>
+        <button class="stage-link" type="button" data-stage="ship">
+          <span class="stage-number">03</span><span class="stage-copy"><strong>Entregar</strong><small>Publicar y catálogo</small></span><span class="stage-state is-current" id="ship-stage-state">Pendiente</span>
+        </button>
+      </nav>
+
+      <div class="rail-note">
+        <i class="bi bi-shield-check"></i>
+        <div><strong>Expediente privado</strong><span>Definición, código y publicación viven juntos.</span></div>
+      </div>
+
+      <div class="rail-footer">
+        <span><i class="bi bi-branch"></i> <span id="rail-version">v3 · borrador</span></span>
+        <button type="button">Ajustes <i class="bi bi-arrow-up-right"></i></button>
+      </div>
+    </aside>
+
+    <main class="stage" id="stage">
+      <section class="stage-view" data-panel="overview">
+        <div class="stage-kicker">Resumen del expediente <span>Actualizado hace 4 min</span></div>
+        <div class="title-row">
+          <div><h1 data-bind="name">Inventario de taller</h1><p class="stage-title">Resumen del proyecto <span data-bind="code">· SD-APP-042</span></p><p class="lede">Todo lo que falta para publicar, en una sola mesa. La definición y el código ya están listos.</p></div>
+          <div class="title-actions"><button class="ghost-btn" type="button" data-jump="plan"><i class="bi bi-pencil"></i>Editar definición</button><button class="primary-btn" type="button" data-jump="ship" id="overview-primary">Revisar y publicar <i class="bi bi-arrow-right"></i></button></div>
+        </div>
+
+        <div class="next-move">
+          <span class="next-icon"><i class="bi bi-compass"></i></span>
+          <div><span class="eyebrow">SIGUIENTE MOVIMIENTO</span><strong id="next-move-title">Confirma la entrega</strong><p id="next-move-copy">La definición, el código y la prueba están listos. Revisa la visibilidad, el catálogo y publica la versión 3.</p></div>
+          <button class="text-btn" type="button" data-jump="ship" id="next-move-link">Ir a Entregar <i class="bi bi-arrow-right"></i></button>
+        </div>
+
+        <div class="overview-grid">
+          <section class="surface readiness">
+            <div class="surface-head"><div><span class="eyebrow">PREPARACIÓN</span><h2>Para publicar</h2></div><span class="score" id="overview-score">4<span>/5</span></span></div>
+            <div class="progress-track"><span id="overview-progress" style="width:80%"></span></div>
+            <ul class="check-list">
+              <li class="done"><i class="bi bi-check2"></i><span><strong>Definición</strong><small>Problema, datos y pantallas</small></span><span class="status-pill success">Listo</span></li>
+              <li class="done"><i class="bi bi-check2"></i><span><strong>Código</strong><small id="code-readiness-copy">Versión 3 guardada</small></span><span class="status-pill success">Listo</span></li>
+              <li class="done"><i class="bi bi-check2"></i><span><strong>Decisiones</strong><small>Entidades, pantallas y permisos</small></span><span class="status-pill success">Listo</span></li>
+              <li class="done"><i class="bi bi-check2"></i><span><strong>Prueba</strong><small>Datos de prueba revisados</small></span><span class="status-pill success">Listo</span></li>
+              <li id="overview-publication"><i class="bi bi-circle"></i><span><strong>Publicación</strong><small id="overview-publication-copy">Falta confirmar la entrega</small></span><span class="status-pill neutral" id="overview-publication-status">Pendiente</span></li>
+            </ul>
+          </section>
+
+          <section class="surface activity">
+            <div class="surface-head"><div><span class="eyebrow">ACTIVIDAD</span><h2>Últimos cambios</h2></div><button class="text-btn" type="button">Ver todo</button></div>
+            <ol class="activity-list">
+              <li><span class="activity-dot"></span><div><strong>Guardaste la definición</strong><small>Hoy · 09:12</small></div></li>
+              <li><span class="activity-dot"></span><div><strong>Se generó el prompt de construcción</strong><small>Hoy · 09:18</small></div></li>
+              <li><span class="activity-dot"></span><div><strong>Prueba ejecutada sin errores</strong><small>Hoy · 09:21</small></div></li>
+            </ol>
+          </section>
+        </div>
+
+        <button class="advanced-row" type="button"><i class="bi bi-sliders2"></i><span><strong>Opciones avanzadas</strong><small>Repositorios, servicios, exportar y eliminar</small></span><i class="bi bi-chevron-down"></i></button>
+      </section>
+
+      <section class="stage-view d-none" data-panel="plan">
+        <div class="stage-kicker">Planificar <span>Paso 01 de 03 · Definir</span></div>
+        <div class="title-row">
+          <div><h1 data-bind="name">Inventario de taller</h1><p class="stage-title">Planificar <span>· Definir y decidir</span></p><p class="lede">La definición está lista. Revisa las decisiones que sostienen el código antes de continuar.</p></div>
+          <div class="title-actions"><button class="ghost-btn" type="button"><i class="bi bi-clock-history"></i>Versiones</button><button class="primary-btn" type="button" data-jump="build">Ir a Construir <i class="bi bi-arrow-right"></i></button></div>
+        </div>
+
+        <div class="plan-layout">
+          <div class="form-sheet">
+            <div class="step-trail"><span class="done"><i class="bi bi-check2"></i>Definir</span><i class="bi bi-chevron-right"></i><span class="done"><i class="bi bi-check2"></i>Decisiones</span><i class="bi bi-chevron-right"></i><span class="now">Ir a Construir</span></div>
+            <div class="sheet-head"><span class="step-badge">01</span><div><span class="eyebrow">DEFINICIÓN</span><h2>¿Qué debe resolver?</h2><p>Una frase clara vale más que veinte pantallas.</p></div><span class="status-pill success"><i class="bi bi-check2"></i>Guardado</span></div>
+            <label class="field"><span>Nombre del proyecto</span><input id="plan-name" data-bind="name" value="Inventario de taller"></label>
+            <label class="field"><span>Problema y resultado esperado</span><textarea id="plan-brief" data-bind="brief" rows="4">Controlar entradas y salidas del taller sin depender de hojas sueltas. Necesito saber qué hay, dónde está y quién lo movió.</textarea><small>La IA usará esto para proponer entidades, pantallas y reglas.</small></label>
+            <div class="decision-strip"><div><span>Entidades</span><strong>4 definidas</strong></div><div><span>Pantallas</span><strong>5 definidas</strong></div><div><span>Permisos</span><strong>Solo tú</strong></div></div>
+            <div class="inline-actions"><button class="ghost-btn" type="button"><i class="bi bi-stars"></i>Generar prompt</button><span class="save-note"><i class="bi bi-cloud-check"></i>Guardado automático</span></div>
+            <details class="detail-block"><summary>Avanzado: modificar una app existente <i class="bi bi-chevron-down"></i></summary><p>Adjunta la definición actual, descarga el HTML o cambia el modo de trabajo. Solo aparece si lo necesitas.</p></details>
+          </div>
+
+          <aside class="context-card">
+            <div class="context-heading"><span class="eyebrow">DECISIONES CERRADAS</span><span class="status-pill success">3</span></div>
+            <h3 class="context-title">Lo que no cambia</h3>
+            <ul class="context-list">
+              <li><span id="decision-1-label">Stock</span><strong id="decision-1-value">Por ubicación</strong></li>
+              <li><span id="decision-2-label">Movimientos</span><strong id="decision-2-value">Con responsable</strong></li>
+              <li><span id="decision-3-label">Permisos</span><strong id="decision-3-value">Solo tú</strong></li>
+              <li><span>Pantallas</span><strong id="decision-4-value">5</strong></li>
+            </ul>
+            <button class="ghost-btn full" type="button">Revisar decisiones <i class="bi bi-arrow-right"></i></button>
+          </aside>
+        </div>
+
+        <div class="action-bar"><span><i class="bi bi-check2-circle"></i>Definición y decisiones completas</span><div class="actions"><span class="secondary-note">Guardado automático · listo para construir</span></div></div>
+      </section>
+
+      <section class="stage-view d-none" data-panel="build">
+        <div class="stage-kicker">Construir <span>Paso 02 de 03 · Código y prueba</span></div>
+        <div class="title-row">
+          <div><h1 data-bind="name">Inventario de taller</h1><p class="stage-title">Construir <span>· Código y prueba</span></p><p class="lede" id="build-lede">El código y su prueba, juntos. La versión 3 está lista para preparar la entrega.</p></div>
+          <div class="title-actions"><button class="ghost-btn" type="button"><i class="bi bi-play"></i>Probar ahora</button><span class="status-pill success"><i class="bi bi-check2"></i>Prueba superada</span><button class="primary-btn" type="button" data-jump="ship">Preparar entrega <i class="bi bi-arrow-right"></i></button></div>
+        </div>
+
+        <div class="build-layout is-single">
+          <section class="code-card">
+            <div class="code-head"><div class="code-file"><i class="bi bi-filetype-html"></i>index.html <span>· v3</span></div><div class="code-actions"><button class="icon-btn" type="button" aria-label="Copiar"><i class="bi bi-clipboard"></i></button><button class="icon-btn" type="button" aria-label="Expandir"><i class="bi bi-arrows-fullscreen"></i></button></div></div>
+            <pre class="code-view" aria-label="Código de la app"><code><span class="ln">1</span><span class="tag">&lt;!doctype html&gt;</span>
+<span class="ln">2</span><span class="tag">&lt;html</span> <span class="attr">lang</span>=<span class="str">"es"</span><span class="tag">&gt;</span>
+<span class="ln">3</span>  <span class="tag">&lt;head&gt;</span>
+<span class="ln">4</span>    <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="str">"viewport"</span> <span class="attr">content</span>=<span class="str">"width=device-width"</span><span class="tag">&gt;</span>
+<span class="ln">5</span>    <span class="tag">&lt;title&gt;</span>Inventario de taller<span class="tag">&lt;/title&gt;</span>
+<span class="ln">6</span>  <span class="tag">&lt;/head&gt;</span>
+<span class="ln">7</span>  <span class="tag">&lt;body&gt;</span>
+<span class="ln">8</span>    <span class="tag">&lt;main</span> <span class="attr">class</span>=<span class="str">"inventory"</span><span class="tag">&gt;</span>
+<span class="ln">9</span>      <span class="comment">&lt;!-- La vista principal se construye aquí --&gt;</span>
+<span class="ln">10</span>    <span class="tag">&lt;/main&gt;</span>
+<span class="ln">11</span>  <span class="tag">&lt;/body&gt;</span>
+<span class="ln">12</span><span class="tag">&lt;/html&gt;</span></code></pre>
+            <div class="code-footer"><span><i class="bi bi-check2-circle"></i>HTML válido</span><button class="text-btn" type="button"><i class="bi bi-play"></i>Ejecutar prueba</button></div>
+          </section>
+
+
+        </div>
+
+        <div class="action-bar"><span><i class="bi bi-check2-circle"></i>Código guardado · prueba superada · v3</span><div class="actions"><span class="secondary-note">Sin cambios pendientes</span><button class="text-btn" type="button" data-jump="ship">Revisar entrega <i class="bi bi-arrow-right"></i></button></div></div>
+      </section>
+
+      <section class="stage-view d-none" data-panel="ship">
+        <div class="stage-kicker">Entregar <span>Paso 03 de 03 · Publicar</span></div>
+        <div class="title-row">
+          <div><h1 data-bind="name">Inventario de taller</h1><p class="stage-title">Entregar <span>· Publicar</span></p><p class="lede" id="ship-lede">Revisa el destino y confirma. Nada se publica hasta que lo apruebes.</p></div>
+          <div class="title-actions"><button class="ghost-btn" type="button" id="save-ship">Guardar borrador</button><span class="status-pill warning" id="ship-status"><i class="bi bi-circle-fill"></i>Sin publicar</span><button class="primary-btn" type="button" id="open-publish">Publicar v3 <i class="bi bi-arrow-up-right"></i></button></div>
+        </div>
+
+        <div class="ship-layout">
+          <section class="surface launch-card">
+            <div class="surface-head"><div><span class="eyebrow">ENTREGA</span><h2>Revisión final</h2></div><span class="status-pill warning" id="launch-status">Falta confirmar</span></div>
+            <ul class="check-list">
+              <li class="done"><i class="bi bi-check2"></i><span><strong id="version-label">Versión a publicar</strong><small id="version-small">3 · inventario-taller</small></span><button class="text-btn" type="button" data-ship-change>Cambiar</button></li>
+              <li class="done"><i class="bi bi-check2"></i><span><strong>Prueba con datos de prueba</strong><small>Sin errores en la última ejecución</small></span><button class="text-btn" type="button">Ver</button></li>
+              <li id="destination-row"><i class="bi bi-circle"></i><span><strong>Destino</strong><small id="destination-value">Solo tu cuenta · sin confirmar</small></span><span class="status-pill warning" id="destination-status">Sin confirmar</span></li>
+            </ul>
+            <div class="publish-note" id="publish-note"><i class="bi bi-info-circle"></i><span>Publicar crea una versión nueva. Tu borrador anterior queda intacto.</span></div>
+          </section>
+
+          <aside class="context-card">
+            <span class="eyebrow">DESPUÉS DE PUBLICAR</span><h3>¿Compartir en catálogo?</h3>
+            <p>Opcional. Si publicas en el catálogo, otras personas podrán añadir una copia de esta app.</p>
+            <label class="check-row"><input type="checkbox"><span><strong>Publicar en catálogo</strong><small>Visible para la comunidad SecureDoc</small></span></label>
+            <button class="ghost-btn full" type="button"><i class="bi bi-box-arrow-up-right"></i>Ver ficha del catálogo</button>
+          </aside>
+        </div>
+
+        <section class="surface versions-card">
+          <div class="surface-head"><div><span class="eyebrow">VERSIONES Y ARTEFACTOS</span><h2>Historial del expediente</h2></div><button class="text-btn" type="button">Ver todo</button></div>
+          <table><thead><tr><th>Versión</th><th>Estado</th><th>Fecha</th><th></th></tr></thead><tbody>
+            <tr><td><strong id="version-main">v3</strong> · <span id="version-v3-label">borrador</span></td><td><span class="status-pill warning" id="version-v3-status">En preparación</span></td><td>Hoy · 09:21</td><td class="version-actions"><button class="text-btn" type="button">Ver</button></td></tr>
+            <tr><td><strong>v2</strong> · publicada</td><td><span class="status-pill success">Solo tú</span></td><td>Ayer · 18:40</td><td class="version-actions"><button class="text-btn" type="button">Ver</button></td></tr>
+            <tr><td><strong>v1</strong> · publicada</td><td><span class="status-pill neutral">Archivada</span></td><td>01 dic · 12:10</td><td class="version-actions"><button class="text-btn" type="button">Ver</button></td></tr>
+          </tbody></table>
+        </section>
+        <details class="detail-block danger-zone"><summary>Zona sensible · requiere confirmación <i class="bi bi-chevron-down"></i></summary><div><span><strong>Eliminar proyecto</strong><small>Se pedirá confirmación por nombre. Los datos no se borran.</small></span><button class="danger-btn" type="button" id="open-delete">Solicitar eliminación</button></div></details>
+      </section>
+    </main>
+
+    <button class="mobile-context-toggle" type="button" id="context-toggle" aria-expanded="false" aria-controls="inspector">Ver contexto y vista previa <i class="bi bi-chevron-down"></i></button>
+    <aside class="inspector" id="inspector" aria-label="Estado y vista previa">
+      <section class="preview-card">
+        <div class="inspector-head"><span class="eyebrow">VISTA PREVIA · DATOS DE PRUEBA</span><button class="text-btn" type="button" id="preview-open">Abrir <i class="bi bi-arrow-up-right"></i></button></div>
+        <div class="browser-frame">
+          <div class="browser-bar"><i></i><i></i><i></i><span id="preview-url">inventario-taller</span></div>
+          <div class="preview-app">
+            <div class="preview-app-head"><span class="brand-mini" id="preview-initials">IT</span><div><strong id="preview-name">Inventario</strong><small id="preview-context">Taller · datos de prueba</small></div></div>
+            <div class="preview-kpis"><div><span id="kpi-1-label">Entradas</span><strong id="kpi-1-value">24</strong></div><div><span id="kpi-2-label">Salidas</span><strong id="kpi-2-value">18</strong></div><div><span id="kpi-3-label">Stock</span><strong id="kpi-3-value">126</strong></div></div>
+            <div class="preview-table"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="preview-foot"><span class="pulse-dot"></span>Ejecutando con datos de prueba</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="inspector-panel" data-inspector="overview">
+        <section class="health-card">
+          <div class="inspector-head"><span class="eyebrow">SALUD DEL PROYECTO</span><strong class="health-score" id="health-score">80%</strong></div>
+          <div class="health-bar"><span id="health-bar" style="width:80%"></span></div>
+          <p id="health-copy">Definición, decisiones, código y prueba están listos. Solo queda confirmar la entrega.</p>
+          <button class="health-action" type="button" data-jump="ship" id="health-action">Configurar entrega <i class="bi bi-arrow-right"></i></button>
+        </section>
+        <section class="meta-card">
+          <div class="inspector-head"><span class="eyebrow">FICHA DEL EXPEDIENTE</span><button class="icon-btn small" type="button" aria-label="Copiar código del expediente"><i class="bi bi-clipboard"></i></button></div>
+          <dl><div><dt>Código</dt><dd id="meta-code">SD-APP-042</dd></div><div><dt>Última edición</dt><dd>Hoy, 09:21</dd></div><div><dt>Versión</dt><dd id="meta-version">3 · borrador</dd></div><div><dt>Propietario</dt><dd>Tú</dd></div></dl>
+        </section>
+      </div>
+
+      <div class="inspector-panel d-none" data-inspector="plan">
+        <section class="context-card">
+          <div class="context-heading"><span class="eyebrow">DEFINICIÓN VIVA</span><span class="status-pill success">Completa</span></div>
+          <h2 class="context-title" data-bind="name">Inventario de taller</h2>
+          <p data-bind="summary">Control de stock, ubicaciones y movimientos para un taller pequeño.</p>
+          <ul class="context-list"><li><span>Entidades</span><strong id="plan-entity-count">4</strong></li><li><span>Pantallas</span><strong id="plan-screen-count">5</strong></li><li><span>Permisos</span><strong>Solo tú</strong></li><li><span>Decisiones</span><strong>3 cerradas</strong></li></ul>
+        </section>
+        <section class="context-card">
+          <div class="context-heading"><span class="eyebrow">CRITERIOS</span><span class="status-pill success">Listo</span></div>
+          <p>La definición incluye datos, pantallas y límites. Se puede construir sin preguntas abiertas.</p>
+          <button class="ghost-btn full" type="button">Abrir especificación</button>
+        </section>
+      </div>
+
+      <div class="inspector-panel d-none" data-inspector="build">
+        <section class="context-card">
+          <div class="context-heading"><span class="eyebrow">PRUEBA</span><span class="status-pill success">Superada</span></div>
+          <div class="test-state"><span class="pulse-dot"></span><strong>Sin errores</strong><small>Datos de prueba · hace 2 min</small></div>
+          <ul class="context-list"><li><span>HTML</span><strong>Válido</strong></li><li><span>Consola</span><strong>Limpia</strong></li><li><span>Red</span><strong>Sin bloqueos</strong></li></ul>
+          <button class="ghost-btn full" type="button"><i class="bi bi-arrow-repeat"></i>Volver a probar</button>
+        </section>
+        <section class="context-card">
+          <div class="context-heading"><span class="eyebrow">SIGUIENTE</span></div>
+          <p>Prepara la entrega: destino, versión y catálogo.</p>
+          <button class="text-btn" type="button" data-jump="ship" id="next-move-link">Ir a Entregar <i class="bi bi-arrow-right"></i></button>
+        </section>
+      </div>
+
+      <div class="inspector-panel d-none" data-inspector="ship">
+        <section class="context-card">
+          <div class="context-heading"><span class="eyebrow">PREFLIGHT</span><span class="status-pill warning" id="preflight-status">1 pendiente</span></div>
+          <ul class="context-preflight">
+            <li><i class="bi bi-check2"></i><span>Definición y decisiones completas</span></li>
+            <li><i class="bi bi-check2"></i><span>Código v3 guardado</span></li>
+            <li><i class="bi bi-check2"></i><span>Prueba con datos de prueba</span></li>
+            <li class="pending" id="preflight-pending"><i class="bi bi-circle"></i><span>Confirmación de publicación pendiente</span></li>
+          </ul>
+        </section>
+        <section class="context-card">
+          <div class="context-heading"><span class="eyebrow">DESTINO</span></div>
+          <div class="seal" id="seal" aria-label="Borrador versión 3">SD-APP-042<br><strong id="seal-state">BORRADOR</strong><br>v3</div>
+          <ul class="context-list"><li><span>Visibilidad</span><strong id="inspector-visibility">Solo tú</strong></li><li><span>Catálogo</span><strong id="inspector-catalog">No</strong></li><li><span>Versión</span><strong>3</strong></li></ul>
+          <p class="secondary-note" id="destination-note">Solo tú es la visibilidad propuesta. Nada se publica hasta que confirmes.</p>
+        </section>
+      </div>
+    </aside>
+  </div>
+
+  <div id="publish-modal" class="publish-modal d-none" role="dialog" aria-modal="true" aria-labelledby="publish-title">
+    <div class="publish-dialog">
+      <span class="eyebrow">CONFIRMACIÓN</span>
+      <h2 id="publish-title">Publicar versión <span id="publish-version">3</span></h2>
+      <p>Esta acción crea una versión nueva. El borrador actual queda intacto y podrás volver atrás.</p>
+      <div class="destination"><span>DESTINO</span><strong id="publish-destination">Solo tu cuenta</strong><small id="publish-catalog-note">No se comparte en el catálogo.</small></div>
+      <div class="dialog-actions"><button class="ghost-btn" type="button" id="publish-cancel">Cancelar</button><button class="primary-btn" type="button" id="publish-confirm">Confirmar publicación</button></div>
+    </div>
+  </div>
+
+  <div class="mobile-dock">
+    <span id="mobile-hint">Solo queda la entrega</span>
+    <button class="primary-btn" type="button" id="mobile-action">Preparar entrega <i class="bi bi-arrow-right"></i></button>
+  </div>
+  <div id="live-region" class="sr-only" aria-live="polite"></div>
+  <div id="toast" class="proto-toast d-none" role="status" aria-live="polite"></div>
+
+  <div id="delete-modal" class="publish-modal d-none" role="dialog" aria-modal="true" aria-labelledby="delete-title">
+    <div class="publish-dialog">
+      <span class="eyebrow">ZONA SENSIBLE</span>
+      <h2 id="delete-title">Eliminar proyecto</h2>
+      <p>Se pedirá confirmación por nombre. Los datos de las apps no se borran; solo se retira este proyecto del lanzador.</p>
+      <label class="field">Escribe <strong data-bind="name">Inventario de taller</strong> para confirmar<input id="delete-name" autocomplete="off" spellcheck="false"></label>
+      <div class="dialog-actions"><button class="ghost-btn" type="button" id="delete-cancel">Cancelar</button><button class="danger-btn" type="button" id="delete-confirm" disabled>Solicitar eliminación</button></div>
+    </div>
+  </div>
+
+  <script src="development-workspace.js"></script>
+</body>
+</html>
