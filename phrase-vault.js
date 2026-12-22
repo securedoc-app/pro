@@ -1,0 +1,89 @@
+/* Sesión de frase maestra: cifra la frase en sessionStorage con una clave
+   AES-GCM no extraíble guardada en IndexedDB. No almacena texto en claro.
+   La sesión vive en la pestaña actual y se limpia al cerrar sesión o bloquear. */
+(() => {
+  "use strict";
+  const DB_NAME = "sd_phrase_vault";
+  const STORE = "keys";
+  const KEY_ID = "session";
+  const SS_KEY = "sd.phrase.vault";
+  let dbPromise = null;
+
+  function openDB() {
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise((resolve, reject) => {
+      if (!window.indexedDB) { reject(new Error("IndexedDB no disponible")); return; }
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains(STORE)) req.result.createObjectStore(STORE); };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error || new Error("IndexedDB no disponible"));
+    });
+    return dbPromise;
+  }
+  function readKey(db) {
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, "readonly");
+      const req = tx.objectStore(STORE).get(KEY_ID);
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => reject(req.error || new Error("No se pudo leer la clave"));
+    });
+  }
+  function writeKey(db, key) {
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, "readwrite");
+      tx.objectStore(STORE).put(key, KEY_ID);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error || new Error("No se pudo guardar la clave"));
+    });
+  }
+  async function getKey(create) {
+    const db = await openDB();
+    let key = await readKey(db);
+    if (!key && create) {
+      key = await crypto.subtle.generateKey({ name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+      await writeKey(db, key);
+    }
+    return key || null;
+  }
+  function b64(buffer) {
+    const bytes = new Uint8Array(buffer);
+    let out = "";
+    for (let i = 0; i < bytes.length; i++) out += String.fromCharCode(bytes[i]);
+    return btoa(out);
+  }
+  function unb64(text) {
+    const raw = atob(text);
+    const out = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+    return out;
+  }
+  function clear() {
+    try { sessionStorage.removeItem(SS_KEY); } catch (e) {}
+  }
+  async function save(phrase) {
+    if (!phrase) return false;
+    try {
+      if (!window.crypto || !crypto.subtle) return false;
+      const key = await getKey(true);
+      if (!key) return false;
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const cipher = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(String(phrase)));
+      sessionStorage.setItem(SS_KEY, JSON.stringify({ v: 1, iv: b64(iv), c: b64(cipher) }));
+      return true;
+    } catch (e) { return false; }
+  }
+  async function load() {
+    try {
+      const raw = sessionStorage.getItem(SS_KEY);
+      if (!raw) return "";
+      if (!window.crypto || !crypto.subtle) return "";
+      const data = JSON.parse(raw);
+      if (!data || data.v !== 1 || !data.iv || !data.c) { clear(); return ""; }
+      const key = await getKey(false);
+      if (!key) { clear(); return ""; }
+      const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(data.iv) }, key, unb64(data.c));
+      return new TextDecoder().decode(plain);
+    } catch (e) { clear(); return ""; }
+  }
+  window.PhraseVault = { save, load, clear };
+})();
