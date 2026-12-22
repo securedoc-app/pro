@@ -1,0 +1,47 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://securedoc-broker.securedoc-app.workers.dev https://api.github.com; font-src 'self' data:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<title>SecureDoc · Crear cuenta</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 fill=%22%23171914%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-size=%2236%22 text-anchor=%22middle%22 fill=%22%23f3f0e8%22%3ES%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="./css/sd-tokens.css"><link rel="stylesheet" href="./styles.css?v=6"></head>
+<body class="sd-root" data-theme="paper"><main class="main" style="max-width:760px">
+<a class="brand-lockup" href="./" aria-label="SecureDoc"><span class="brand-mark">S</span><span class="brand-type">SECUREDOC<span>/NEXT</span></span></a><p class="eyebrow">NUEVO TALLER</p><h1>Abre tu taller.<br><em>Sin entregar tu token.</em></h1>
+<p class="muted">Tu frase maestra cifra tus datos y nunca se guarda. GitHub se conecta con la App; tu Firebase sigue siendo tuyo.</p>
+<section class="panel" style="margin-top:20px">
+<form id="reg-form" novalidate>
+<p class="micro">3 pasos · unos 5 minutos</p><ol class="flow-steps" aria-label="Pasos del alta"><li id="reg-step-1-label" class="is-current">1 · Acceso</li><li id="reg-step-2-label">2 · Firebase</li><li id="reg-step-3-label">3 · GitHub</li></ol>
+<div id="reg-step-1">
+<h2>Cuenta</h2>
+<label class="field"><span>Nombre</span><input id="reg-name" class="select" maxlength="80" autocomplete="name" required></label>
+<div class="registration-row"><label class="field"><span>Correo</span><input id="reg-email" class="select" type="email" maxlength="254" autocomplete="email" required></label><label class="field"><span>Contraseña</span><input id="reg-password" class="select" type="password" maxlength="128" autocomplete="new-password" required></label></div>
+<label class="field"><span>Frase maestra</span><input id="reg-phrase" class="select phrase-secret" type="text" maxlength="256" autocomplete="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore="true" aria-describedby="reg-phrase-help" required><small class="phrase-help" id="reg-phrase-help">No es tu contraseña de acceso. Es la frase que descifra tus apps.</small></label>
+<label class="field"><span>Repite la frase</span><input id="reg-phrase2" class="select phrase-secret" type="text" maxlength="256" autocomplete="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore="true" required></label>
+<p class="micro">La contraseña es para entrar. La frase maestra es la que descifra tus apps y datos; no se puede recuperar.</p>
+<div class="modal-actions" style="padding-top:16px;border-top:1px solid var(--line)"><button class="button button-ink" id="to-firebase" type="button">Continuar a Firebase</button><a class="button button-line" href="./login.html">Ya tengo cuenta</a></div>
+</div>
+<div id="reg-step-2" hidden>
+<h2>Tu Firebase</h2>
+<details class="ai-panel reg-help"><summary>¿Por qué necesita mi Firebase?</summary><p class="muted">SecureDoc no guarda tus datos. Tu proyecto Firebase es el espacio privado donde viven, y tú controlas sus reglas de acceso. El centro solo coordina identidad y catálogo.</p><p class="muted">No necesitas conocimientos técnicos: sigue los dos pasos de la consola y pega la configuración web.</p></details>
+<p class="muted">Crea un proyecto en <a href="https://console.firebase.google.com/" target="_blank" rel="noopener">Firebase Console</a>, activa Correo/contraseña y pega la configuración web. SecureDoc creará su propia cuenta de acceso y solo esa cuenta podrá leer tus reglas.</p>
+<div class="registration-row"><label class="field"><span>apiKey</span><input id="fb-apiKey" class="select" maxlength="255" autocomplete="off" required></label><label class="field"><span>authDomain</span><input id="fb-authDomain" class="select" maxlength="255" autocomplete="off" required></label></div>
+<div class="registration-row"><label class="field"><span>projectId</span><input id="fb-projectId" class="select" maxlength="100" autocomplete="off" required></label><label class="field"><span>appId</span><input id="fb-appId" class="select" maxlength="255" autocomplete="off" required></label></div>
+<div class="registration-row"><label class="field"><span>storageBucket</span><input id="fb-storageBucket" class="select" maxlength="255" autocomplete="off"></label><label class="field"><span>messagingSenderId</span><input id="fb-messagingSenderId" class="select" maxlength="255" autocomplete="off"></label></div>
+<details class="ai-panel reg-help"><summary>¿Qué hago en Firebase?</summary><p class="muted">1. Crea un proyecto. 2. Activa Authentication &gt; Correo electrónico/contraseña. 3. Copia la configuración web y pégala aquí. 4. Publica las reglas de Firestore cuando te las mostremos.</p></details>
+<div class="home-actions" style="margin-top:0"><button class="button button-line" id="fb-paste" type="button">Pegar configuración web</button></div>
+<p class="micro">Antes de verificar, en Firebase Console &gt; Authentication activa <strong>Correo electrónico/contraseña</strong> y en Firestore &gt; Reglas pega las reglas que aparecerán al verificar.</p>
+<button class="button button-line" id="fb-verify" type="button">Verificar acceso a Firebase</button>
+<div id="fb-rules-wrap" hidden><p class="micro" style="margin-top:14px"><strong>Reglas para Firestore.</strong> Pega esto en Firebase Console > Firestore > Reglas y pulsa Publicar. Después vuelve y pulsa «Verificar acceso» otra vez.</p><pre id="fb-rules" class="code-box"></pre></div>
+<p class="micro" id="fb-status" role="status" aria-live="polite"></p>
+<div class="modal-actions" style="padding-top:16px;border-top:1px solid var(--line)"><button class="button button-ink" id="reg-submit" type="submit" disabled>Crear cuenta</button><button class="button button-line" id="back-account" type="button">Volver a la cuenta</button></div>
+</div>
+<p class="micro" id="reg-status" role="status" aria-live="polite"></p>
+</form>
+</section>
+<p class="micro">¿Necesitas una guía paso a paso? <a href="./docs/manual_configuracion.html" target="_blank" rel="noopener">Manual de configuración</a>.</p>
+<p class="micro">¿Prefieres la consola antigua? <a href="./legacy/" target="_blank" rel="noopener">Continuar allí</a>.</p>
+<footer class="footer">SECUREDOC NEXT · ALTA</footer></main>
+<dialog id="fb-paste-dialog" class="release-dialog" aria-labelledby="fb-paste-title">
+<p class="eyebrow">FIREBASE</p><h2 id="fb-paste-title">Pega tu configuración.</h2>
+<p class="muted">Copia el bloque <code>firebaseConfig</code> de Firebase Console y pégalo aquí. Leeremos los campos sin ejecutar tu código.</p>
+<label class="field"><span>Configuración web</span><textarea id="fb-paste-text" class="select" rows="7" autocomplete="off" spellcheck="false" placeholder='const firebaseConfig = { apiKey: "...", authDomain: "...", projectId: "...", appId: "..." };'></textarea></label>
+<p class="micro" id="fb-paste-status" role="alert"></p>
+<div class="release-actions"><button class="button button-line" id="fb-paste-cancel" type="button">Cancelar</button><button class="button button-ink" id="fb-paste-extract" type="button">Cargar campos</button></div>
+</dialog>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="./js/firebase-config.js"></script><script src="./js/crypto.js"></script><script src="./js/user-firebase.js"></script><script type="module" src="./register.js?v=2"></script><script src="./phrase-field.js"></script><script src="./phrase-vault.js"></script></body></html>
