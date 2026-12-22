@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://securedoc.local/schemas/spec.v1.json",
+  "title": "SecureDoc functional spec",
+  "type": "object",
+  "required": ["nombre", "resumen", "entidades", "pantallas"],
+  "properties": {
+    "nombre": { "type": "string", "minLength": 1 },
+    "resumen": { "type": "string", "minLength": 1 },
+    "resumenCorto": { "type": "string", "maxLength": 240 },
+    "entidades": { "type": "array", "items": { "type": "object", "required": ["nombre"], "properties": { "nombre": { "type": "string" }, "campos": { "type": "array" } } } },
+    "pantallas": { "type": "array", "items": { "type": "object", "required": ["nombre"], "properties": { "nombre": { "type": "string" } } } },
+    "reglas": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": true
+}
