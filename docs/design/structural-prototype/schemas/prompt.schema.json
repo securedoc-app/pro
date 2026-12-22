@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://securedoc.local/schemas/prompt.v1.json",
+  "title": "SecureDoc AI prompt record",
+  "type": "object",
+  "required": ["promptId", "changeId", "baselineReleaseId", "provider", "model", "tokenBudget", "promptHash", "consent"],
+  "properties": {
+    "promptId": { "type": "string" },
+    "changeId": { "type": "string" },
+    "baselineReleaseId": { "type": "string" },
+    "provider": { "type": "string" },
+    "model": { "type": "string" },
+    "tokenBudget": { "type": "integer", "minimum": 1 },
+    "promptHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "consent": { "type": "boolean", "const": true }
+  },
+  "additionalProperties": false
+}
