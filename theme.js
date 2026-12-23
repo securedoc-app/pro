@@ -1,0 +1,1 @@
+(function(){try{var t=localStorage.getItem('sd.theme');if(t==='dark'||t==='paper'){document.documentElement.setAttribute('data-theme',t);if(document.body)document.body.setAttribute('data-theme',t)}}catch(e){}})();
