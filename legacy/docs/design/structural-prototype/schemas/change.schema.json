@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://securedoc.local/schemas/change.v1.json",
+  "title": "SecureDoc change request",
+  "type": "object",
+  "required": ["changeId", "appId", "baselineReleaseId", "intent", "state"],
+  "properties": {
+    "changeId": { "type": "string", "pattern": "^chg_" },
+    "appId": { "type": "string" },
+    "baselineReleaseId": { "type": "string" },
+    "intent": { "type": "string", "minLength": 1 },
+    "scope": { "enum": ["functional", "visual", "technical"] },
+    "state": { "enum": ["intent", "baseline", "stale", "proposal", "validated", "migration_required", "migrating", "accepted", "rejected", "releasing", "released", "release_failed", "orphan"] },
+    "destructive": { "type": "boolean" }
+  },
+  "additionalProperties": false
+}
