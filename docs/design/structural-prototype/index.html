@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Prototipo de la nueva shell estructural de SecureDoc: workspace versionado, cambios y releases.">
+  <title>SecureDoc Studio · Prototipo estructural</title>
+  <link rel="stylesheet" href="../../../css/sd-tokens.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="sd-root" data-theme="paper">
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <div class="studio">
+    <aside class="rail" id="rail" aria-label="Navegación principal">
+      <a class="brand" href="#" data-view="home" aria-label="SecureDoc Studio, inicio">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span class="brand-type">SECUREDOC<span>/STUDIO</span></span>
+      </a>
+
+      <button class="rail-close" type="button" id="rail-close" aria-label="Cerrar menú">×</button>
+      <p class="rail-label">ESPACIO</p>
+      <nav class="rail-nav">
+        <button class="rail-item is-active" type="button" data-view="home">
+          <span class="rail-num">01</span><span>Estudio</span>
+        </button>
+        <button class="rail-item" type="button" data-view="apps">
+          <span class="rail-num">02</span><span>Apps</span><span class="rail-count">3</span>
+        </button>
+        <button class="rail-item" type="button" data-view="docs">
+          <span class="rail-num">03</span><span>Documentos</span><span class="rail-count">12</span>
+        </button>
+        <button class="rail-item" type="button" data-view="catalog">
+          <span class="rail-num">04</span><span>Catálogo</span><span class="rail-dot"></span>
+        </button>
+      </nav>
+
+      <p class="rail-label">CONTROL</p>
+      <nav class="rail-nav">
+        <button class="rail-item" type="button" data-view="activity">
+          <span class="rail-num">05</span><span>Actividad</span>
+        </button>
+        <button class="rail-item" type="button" data-view="settings">
+          <span class="rail-num">06</span><span>Configuración</span>
+        </button>
+      </nav>
+
+      <div class="rail-foot">
+        <label class="state-control rail-state"><span>ESTADO</span><select id="state-select-mobile"><option value="normal">Normal</option><option value="github-down">GitHub no disponible</option><option value="stale">Baseline desactualizado</option><option value="migration">Migración requerida</option><option value="conflict">Conflicto de revisión</option><option value="no-releases">Sin releases</option><option value="incompatible">Datos incompatibles</option><option value="rollback-data">Rollback de datos</option><option value="no-workspace">Sin workspace</option></select></label>
+        <div class="sync">
+          <span class="sync-dot"></span>
+          <div><strong>Workspace sincronizado</strong><span>main · 8f2c1a7</span></div>
+        </div>
+        <div class="identity">
+          <span class="avatar" aria-hidden="true">FS</span>
+          <div><strong>Francisco</strong><span>Propietario</span></div>
+          <button class="icon-btn" type="button" aria-label="Abrir cuenta" data-toast="La cuenta se gestionará desde Configuración.">↗</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="canvas">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="rail">☰</button>
+          <button class="icon-btn mobile-search-toggle" type="button" aria-label="Abrir búsqueda" id="mobile-search-toggle">⌕</button>
+          <span class="crumb">STUDIO <span>/</span> <strong id="crumb-current">ESTUDIO</strong></span>
+        </div>
+        <div class="topbar-actions">
+          <label class="command">
+            <span aria-hidden="true">⌘</span>
+            <input id="global-search" type="search" placeholder="Buscar apps, cambios, documentos…" aria-label="Buscar apps, cambios y documentos" autocomplete="off">
+            <kbd>K</kbd>
+          </label>
+          <label class="state-control"><span>ESTADO</span><select id="state-select"><option value="normal">Normal</option><option value="github-down">GitHub no disponible</option><option value="stale">Baseline desactualizado</option><option value="migration">Migración requerida</option><option value="conflict">Conflicto de revisión</option><option value="no-releases">Sin releases</option><option value="incompatible">Datos incompatibles</option><option value="rollback-data">Rollback de datos</option><option value="no-workspace">Sin workspace</option></select></label>
+          <button class="icon-btn" type="button" aria-label="Cambiar tema" id="theme-toggle">◐</button>
+          <button class="icon-btn" type="button" aria-label="Notificaciones" data-toast="No hay notificaciones nuevas.">◌<span class="notif-dot"></span></button>
+          <button class="button button-ink" type="button" data-open-change>Nuevo cambio <span aria-hidden="true">↗</span></button>
+        </div>
+      </header>
+      <div class="state-banner" id="state-banner" role="status" hidden>
+        <span class="state-kicker">ESTADO DE PROTOTIPO</span>
+        <strong id="state-title">Normal</strong>
+        <span id="state-copy"></span>
+        <button class="text-link" type="button" data-clear-state>Volver al estado normal ↗</button>
+      </div>
+      <div class="search-pop" id="search-pop" role="region" aria-label="Resultados de búsqueda" hidden>
+        <div class="search-pop-head"><span class="eyebrow">RESULTADOS</span><span class="mono" id="search-count"></span></div>
+        <div id="search-results"></div>
+        <p class="micro" id="search-empty" hidden>Sin resultados. Prueba con una app, un cambio o un documento.</p>
+      </div>
+
+      <main id="main" class="main">
+        <!-- HOME -->
+        <section class="view is-visible" data-view-panel="home" aria-labelledby="home-title">
+          <div class="page-intro">
+            <div>
+              <p class="eyebrow">ESPACIO DE TRABAJO <span>·</span> 11 DIC 2026</p>
+              <h1 id="home-title">Todo lo que construyes,<br><em>con su historia intacta.</em></h1>
+            </div>
+            <div class="intro-meta">
+              <p>3 apps · 12 documentos · 1 cambio en curso</p>
+              <button class="text-link" type="button" data-view="activity">Ver actividad <span>↗</span></button>
+            </div>
+          </div>
+
+          <div class="home-grid">
+            <section class="ledger" aria-labelledby="change-title">
+              <div class="section-head">
+                <div><p class="eyebrow">EN CURSO</p><h2 id="change-title">Cambios con contexto.</h2></div>
+                <span class="status status-amber"><span></span>1 abierto</span>
+              </div>
+
+              <article class="change-row" data-open-change data-change-mode="existing" tabindex="0" role="button">
+                <div class="change-index">01</div>
+                <div class="change-body">
+                  <p class="mono">INVENTARIO DE TALLER <span>/</span> BASELINE v5</p>
+                  <h3>Añadir ubicaciones y movimientos por sucursal</h3>
+                  <p class="muted">La definición está lista. Falta revisar el impacto en la colección de stock antes de liberar.</p>
+                  <div class="change-meta">
+                    <span class="chip">FUNCIONAL</span><span class="chip">SCHEMA 3 → 4</span><span class="change-time">hace 24 min</span>
+                  </div>
+                </div>
+                <div class="change-progress" aria-label="Progreso del cambio">
+                  <span class="done"></span><span class="done"></span><span class="active"></span><span></span><span></span>
+                </div>
+                <span class="round-arrow" aria-hidden="true">↗</span>
+              </article>
+
+              <button class="ghost-row" type="button" data-open-change><span>Empezar un cambio desde una release</span><span>↗</span></button>
+              <div class="change-ritual">
+                <p class="eyebrow">PROTOCOLO DE CAMBIO</p>
+                <div class="ritual-steps">
+                  <div><span>01</span><strong>Intención</strong><small>Qué y por qué.</small></div>
+                  <div><span>02</span><strong>Baseline</strong><small>Release y schema.</small></div>
+                  <div><span>03</span><strong>Diff</strong><small>Spec y código.</small></div>
+                  <div><span>04</span><strong>Release</strong><small>Tag y migración.</small></div>
+                </div>
+              </div>
+            </section>
+
+            <aside class="release-rail" aria-labelledby="release-title">
+              <div class="section-head compact"><p class="eyebrow">ÚLTIMA RELEASE</p><span class="mono" id="release-title">HACE 2 DÍAS</span></div>
+              <div class="seal">
+                <span class="seal-kicker">PUBLICADO</span>
+                <strong>v5</strong>
+                <span class="seal-app">Inventario de taller</span>
+                <span class="seal-hash">8f2c1a7 · 42 KB</span>
+              </div>
+              <dl class="facts">
+                <div><dt>Spec</dt><dd>schema 3</dd></div>
+                <div><dt>Datos</dt><dd><span class="health"></span> compatibles</dd></div>
+                <div><dt>Catálogo</dt><dd>no publicado</dd></div>
+              </dl>
+              <button class="text-link" type="button" data-view="app">Ver expediente <span>↗</span></button>
+            </aside>
+          </div>
+
+          <div class="lower-grid">
+            <section class="apps" aria-labelledby="apps-title">
+              <div class="section-head compact"><div><p class="eyebrow">APPS</p><h2 id="apps-title">Tu taller.</h2></div><button class="text-link" type="button" data-view="apps">Ver todas ↗</button></div>
+              <div class="app-list">
+                <button class="app-row" type="button" data-view="app" data-app-name="Inventario de taller" data-app-sub="Control de stock, ubicaciones y movimientos para un taller pequeño." data-app-version="v5" data-app-schema="3" data-app-status="Publicada">
+                  <span class="app-glyph glyph-indigo">IT</span>
+                  <span class="app-main"><strong>Inventario de taller</strong><span>inventario-taller · v5 publicada</span></span>
+                  <span class="status status-sage"><span></span>Al día</span>
+                  <span class="mono">hoy</span><span class="row-arrow">↗</span>
+                </button>
+                <button class="app-row" type="button" data-view="app" data-app-name="Ruta de reparto" data-app-sub="Planificación diaria de entregas y paradas." data-app-version="v2" data-app-schema="2" data-app-status="Publicada">
+                  <span class="app-glyph glyph-clay">RP</span>
+                  <span class="app-main"><strong>Ruta de reparto</strong><span>ruta-reparto · v2 publicada</span></span>
+                  <span class="status status-sage"><span></span>Al día</span>
+                  <span class="mono">08 dic</span><span class="row-arrow">↗</span>
+                </button>
+                <button class="app-row" type="button" data-view="app" data-app-name="Proveedores" data-app-sub="Borrador sin release. Todavía no hay una versión publicada." data-app-version="Sin release" data-app-schema="—" data-app-status="Borrador">
+                  <span class="app-glyph glyph-ink">PR</span>
+                  <span class="app-main"><strong>Proveedores</strong><span>proveedores · borrador</span></span>
+                  <span class="status status-neutral"><span></span>Sin release</span>
+                  <span class="mono">06 dic</span><span class="row-arrow">↗</span>
+                </button>
+              </div>
+            </section>
+
+            <section class="docs-panel" aria-labelledby="docs-title">
+              <div class="section-head compact"><div><p class="eyebrow">DOCUMENTOS</p><h2 id="docs-title">Lo que sostiene.</h2></div><button class="text-link" type="button" data-view="docs">Abrir ↗</button></div>
+              <div class="doc-stack">
+                <div class="doc-line"><span class="doc-icon">PDF</span><div><strong>Contrato de alquiler</strong><span>Privado · 2,4 MB</span></div><span class="mono">12 nov</span></div>
+                <div class="doc-line"><span class="doc-icon">JPG</span><div><strong>Plano del taller</strong><span>Privado · 840 KB</span></div><span class="mono">08 nov</span></div>
+                <div class="doc-line"><span class="doc-icon">MD</span><div><strong>Notas de operación</strong><span>Público · 12 KB</span></div><span class="mono">02 nov</span></div>
+              </div>
+              <p class="micro">GitHub privado · expiración y enlaces con QR desde Documentos.</p>
+            </section>
+          </div>
+
+          <footer class="prototype-note">PROTOTIPO ESTRUCTURAL · DATOS DE EJEMPLO · <a href="../structural-improvement-proposal.md">LEER PROPUESTA ↗</a></footer>
+        </section>
+
+        <!-- APP -->
+        <section class="view" data-view-panel="app" aria-labelledby="app-title" hidden>
+          <div class="app-hero">
+            <div class="app-hero-top">
+              <button class="back-link" type="button" data-view="home">← Estudio</button>
+              <span class="mono">EXPEDIENTE · APP_01</span>
+            </div>
+            <div class="app-hero-main">
+              <span class="app-glyph glyph-indigo large">IT</span>
+              <div class="app-hero-copy">
+                <p class="eyebrow">APP PUBLICADA <span>·</span> SCHEMA 3</p>
+                <h1 id="app-title">Inventario de taller</h1>
+                <p class="muted">Control de stock, ubicaciones y movimientos para un taller pequeño.</p>
+              </div>
+              <div class="app-hero-actions">
+                <button class="button button-line" type="button" data-view="activity">Actividad ↗</button>
+                <button class="button button-ink" type="button" data-open-change>Nuevo cambio ↗</button>
+              </div>
+            </div>
+            <div class="app-hero-meta">
+              <div><span>RELEASE</span><strong>v5</strong><small>8f2c1a7</small></div>
+              <div><span>SPEC</span><strong>3 entidades</strong><small>baseline inmutable</small></div>
+              <div><span>DATOS</span><strong class="sage-text">Compatibles</strong><small>schema 3 · 1.284 docs</small></div>
+              <div><span>CATÁLOGO</span><strong>Privada</strong><small>solo tú</small></div>
+            </div>
+          </div>
+
+          <nav class="tabs" role="tablist" aria-label="Expediente de la app">
+            <button class="tab is-active" type="button" role="tab" aria-selected="true" data-app-tab="overview" id="tab-overview" aria-controls="panel-overview">Resumen</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-app-tab="definition" id="tab-definition" aria-controls="panel-definition" tabindex="-1">Definición</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-app-tab="changes" id="tab-changes" aria-controls="panel-changes" tabindex="-1">Cambios <span class="tab-count">1</span></button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-app-tab="versions" id="tab-versions" aria-controls="panel-versions" tabindex="-1">Versiones</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-app-tab="data" id="tab-data" aria-controls="panel-data" tabindex="-1">Datos</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-app-tab="publish" id="tab-publish" aria-controls="panel-publish" tabindex="-1">Publicación</button>
+          </nav>
+
+          <div class="tab-panel is-visible" data-tab-panel="overview" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+            <div class="detail-grid">
+              <section class="timeline-wrap">
+                <div class="section-head compact"><div><p class="eyebrow">VERSIONES</p><h2>La línea de tiempo.</h2></div><span class="mono">5 RELEASES</span></div>
+                <ol class="timeline" id="app-timeline">
+                  <li class="is-current"><span class="timeline-marker"></span><div class="timeline-date">08 DIC · 18:40</div><div class="timeline-body"><strong>v5</strong><span class="mono">8f2c1a7</span><p>Añade filtros de stock y corrige el cálculo de mínimos.</p><span class="status status-sage"><span></span>Producción</span></div></li>
+                  <li><span class="timeline-marker"></span><div class="timeline-date">01 DIC · 12:10</div><div class="timeline-body"><strong>v4</strong><span class="mono">7d1b9c2</span><p>Movimientos por responsable.</p><span class="status status-neutral"><span></span>Archivada</span></div></li>
+                  <li><span class="timeline-marker"></span><div class="timeline-date">22 NOV · 09:05</div><div class="timeline-body"><strong>v3</strong><span class="mono">3a90ee1</span><p>Primera versión con catálogo de ubicaciones.</p><span class="status status-neutral"><span></span>Archivada</span></div></li>
+                </ol>
+                <button class="text-link" type="button" data-app-tab="versions">Ver todas las releases ↗</button>
+              </section>
+
+              <aside class="detail-side">
+                <section class="side-block">
+                  <p class="eyebrow">BASELINE</p>
+                  <h3>v5 · 8f2c1a7</h3>
+                  <p class="muted">El cambio nuevo parte de esta release. Nada se sobrescribe.</p>
+                  <button class="button button-line full" type="button" data-open-change>Crear cambio desde v5 ↗</button>
+                </section>
+                <section class="side-block">
+                  <div class="section-head compact"><p class="eyebrow">SALUD DE DATOS</p><span class="health"></span></div>
+                  <dl class="facts">
+                    <div><dt>Schema</dt><dd>3</dd></div>
+                    <div><dt>Documentos</dt><dd>1.284</dd></div>
+                    <div><dt>Última migración</dt><dd>v2 → v3</dd></div>
+                  </dl>
+                  <button class="text-link" type="button" data-app-tab="data">Inspeccionar datos ↗</button>
+                </section>
+                <section class="side-block side-quiet">
+                  <p class="eyebrow">DEPENDENCIAS</p>
+                  <div class="dependency"><span>fechas</span><span class="mono">v2</span></div>
+                  <div class="dependency"><span>tasa-cambio</span><span class="mono">servicio</span></div>
+                </section>
+              </aside>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-tab-panel="definition" id="panel-definition" role="tabpanel" aria-labelledby="tab-definition" hidden>
+            <div class="empty-state">
+              <p class="eyebrow">DEFINICIÓN</p><h2>Una spec, muchas versiones.</h2>
+              <p>La definición vigente es un archivo versionado. Cada cambio parte de un baseline y deja un diff revisable.</p>
+              <div class="code-card"><span class="mono">spec/current.json · schema 3</span><pre>{
+  "entidades": [
+    { "nombre": "Producto", "campos": 8 },
+    { "nombre": "Movimiento", "campos": 6 },
+    { "nombre": "Ubicación", "campos": 4 }
+  ],
+  "pantallas": 5,
+  "servicios": ["tasa-cambio"]
+}</pre></div>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-tab-panel="changes" id="panel-changes" role="tabpanel" aria-labelledby="tab-changes" hidden>
+            <div class="empty-state">
+              <p class="eyebrow">CAMBIOS</p><h2>El cambio como documento.</h2>
+              <p>Intención, baseline, propuesta, validación y release. Todo con fecha, autor y diff.</p>
+              <article class="change-row wide" data-open-change data-change-mode="existing" role="button" tabindex="0"><div class="change-index">01</div><div class="change-body"><p class="mono">CAMBIO ABIERTO · BASELINE v5</p><h3>Añadir ubicaciones y movimientos por sucursal</h3><div class="change-meta"><span class="chip">FUNCIONAL</span><span class="chip">SCHEMA 3 → 4</span></div></div><span class="round-arrow" aria-hidden="true">↗</span></article>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-tab-panel="versions" id="panel-versions" role="tabpanel" aria-labelledby="tab-versions" hidden>
+            <div class="empty-state"><p class="eyebrow">RELEASES</p><h2>Cada versión es un commit.</h2><p>Los tags son inmutables. El rollback mueve el puntero, no reescribe la historia.</p><div class="release-table" id="app-release-table"><div><span>v5</span><span>8f2c1a7</span><span>08 dic 2026</span><span class="status status-sage"><span></span>Producción</span></div><div><span>v4</span><span>7d1b9c2</span><span>01 dic 2026</span><span class="status status-neutral"><span></span>Archivada</span></div><div><span>v3</span><span>3a90ee1</span><span>22 nov 2026</span><span class="status status-neutral"><span></span>Archivada</span></div></div></div>
+          </div>
+
+          <div class="tab-panel" data-tab-panel="data" id="panel-data" role="tabpanel" aria-labelledby="tab-data" hidden>
+            <div class="empty-state"><p class="eyebrow">DATOS</p><h2>El código no migra solo.</h2><p>Los datos viven en Firebase, con schemaVersion y migraciones explícitas.</p><div class="data-meter"><span style="width:64%"></span></div><div class="facts inline"><div><dt>schema</dt><dd id="app-data-schema">3</dd></div><div><dt>documentos</dt><dd id="app-data-docs">1.284</dd></div><div><dt>estado</dt><dd class="sage-text">compatible</dd></div></div></div>
+          </div>
+
+          <div class="tab-panel" data-tab-panel="publish" id="panel-publish" role="tabpanel" aria-labelledby="tab-publish" hidden>
+            <div class="empty-state"><p class="eyebrow">PUBLICACIÓN</p><h2>Publicar es un acto explícito.</h2><p>Preflight, release, catálogo e integridad. Si algo falla, el release no se referencia.</p><div class="check-list"><div><span>✓</span> Spec y código en el mismo commit</div><div><span>✓</span> Esquema de datos compatible</div><div><span>✓</span> Dependencias resueltas</div><div><span>✓</span> Rollback disponible</div></div></div>
+          </div>
+        </section>
+
+        <!-- APPS -->
+        <section class="view" data-view-panel="apps" aria-labelledby="apps-page-title" hidden>
+          <div class="page-intro compact-intro"><div><p class="eyebrow">APPS</p><h1 id="apps-page-title">Tu taller,<br><em>ordenado por historia.</em></h1></div><p class="muted max-copy">Cada app tiene una release, un esquema y un estado. No una carpeta de archivos sueltos.</p></div>
+          <div class="app-list large-list">
+            <button class="app-row" type="button" data-view="app" data-app-name="Inventario de taller" data-app-sub="Control de stock, ubicaciones y movimientos para un taller pequeño." data-app-version="v5" data-app-schema="3" data-app-status="Publicada"><span class="app-glyph glyph-indigo">IT</span><span class="app-main"><strong>Inventario de taller</strong><span>3 entidades · v5 · schema 3</span></span><span class="status status-sage"><span></span>Al día</span><span class="mono">8f2c1a7</span><span class="row-arrow">↗</span></button>
+            <button class="app-row" type="button" data-view="app" data-app-name="Ruta de reparto" data-app-sub="Planificación diaria de entregas y paradas." data-app-version="v2" data-app-schema="2" data-app-status="Publicada"><span class="app-glyph glyph-clay">RP</span><span class="app-main"><strong>Ruta de reparto</strong><span>2 entidades · v2 · schema 2</span></span><span class="status status-sage"><span></span>Al día</span><span class="mono">b2c3d4e</span><span class="row-arrow">↗</span></button>
+            <button class="app-row" type="button" data-view="app" data-app-name="Proveedores" data-app-sub="Borrador sin release. Todavía no hay una versión publicada." data-app-version="Sin release" data-app-schema="—" data-app-status="Borrador"><span class="app-glyph glyph-ink">PR</span><span class="app-main"><strong>Proveedores</strong><span>sin release · borrador</span></span><span class="status status-neutral"><span></span>Sin release</span><span class="mono">—</span><span class="row-arrow">↗</span></button>
+          </div>
+        </section>
+
+        <!-- DOCS -->
+        <section class="view" data-view-panel="docs" aria-labelledby="docs-page-title" hidden>
+          <div class="page-intro compact-intro"><div><p class="eyebrow">DOCUMENTOS</p><h1 id="docs-page-title">Tus archivos,<br><em>fuera del ruido.</em></h1></div><p class="muted max-copy">Repositorios privados, enlaces con caducidad y una copia que no depende de esta app.</p></div>
+          <div class="doc-browser"><aside class="repo-list"><p class="eyebrow">REPOSITORIOS</p><div class="repo-item active"><span>Privado</span><strong>taller-docs</strong><small>12 documentos</small></div><div class="repo-item"><span>Privado</span><strong>personal</strong><small>8 documentos</small></div><div class="repo-item"><span>Público</span><strong>compartidos</strong><small>3 documentos</small></div></aside><section class="doc-table"><div class="section-head compact"><div><p class="eyebrow">TALLER-DOCS / RAÍZ</p><h2>Documentos</h2></div><button class="button button-line" type="button" data-toast="La subida de documentos se conectará al broker de GitHub.">Subir documento ↗</button></div><div class="doc-line header"><span>NOMBRE</span><span>VISIBILIDAD</span><span>TAMAÑO</span><span>MODIFICADO</span></div><div class="doc-line"><span class="doc-icon">PDF</span><div><strong>Contrato de alquiler</strong><span class="mono">contrato-2026.pdf</span></div><span class="chip">Privado</span><span class="mono">2,4 MB</span><span class="mono">12 nov</span></div><div class="doc-line"><span class="doc-icon">JPG</span><div><strong>Plano del taller</strong><span class="mono">plano-taller.jpg</span></div><span class="chip">Privado</span><span class="mono">840 KB</span><span class="mono">08 nov</span></div><div class="doc-line"><span class="doc-icon">MD</span><div><strong>Notas de operación</strong><span class="mono">operacion.md</span></div><span class="chip">Público</span><span class="mono">12 KB</span><span class="mono">02 nov</span></div></section></div>
+        </section>
+
+        <!-- CATALOG -->
+        <section class="view" data-view-panel="catalog" aria-labelledby="catalog-page-title" hidden>
+          <div class="page-intro compact-intro"><div><p class="eyebrow">CATÁLOGO</p><h1 id="catalog-page-title">Apps que se pueden<br><em>leer por dentro.</em></h1></div><p class="muted max-copy">Un índice liviano, una release inmutable y una huella que puedes verificar antes de importar.</p></div>
+          <div class="catalog-grid"><article class="catalog-item"><span class="app-glyph glyph-clay">RC</span><p class="mono">POR ANA · v2</p><h3>Ruta de reparto</h3><p class="muted">Planificación diaria de entregas y paradas.</p><div><span class="chip">schema 2</span><span class="chip">verificada</span></div><button class="text-link" type="button" data-toast="Vista previa del release público y su manifiesto.">Ver release ↗</button></article><article class="catalog-item"><span class="app-glyph glyph-indigo">IT</span><p class="mono">POR LUIS · v1</p><h3>Inventario de taller</h3><p class="muted">Control de stock para talleres pequeños.</p><div><span class="chip">schema 1</span><span class="chip">verificada</span></div><button class="text-link" type="button" data-toast="Vista previa del release público y su manifiesto.">Ver release ↗</button></article></div>
+        </section>
+
+        <!-- ACTIVITY / SETTINGS -->
+        <section class="view" data-view-panel="activity" aria-labelledby="activity-title" hidden><div class="page-intro compact-intro"><div><p class="eyebrow">ACTIVIDAD</p><h1 id="activity-title">La historia<br><em>de tu taller.</em></h1></div></div><div class="activity-list"><div><span class="timeline-marker"></span><div><strong>Release v5 publicada</strong><p class="muted">Inventario de taller · 8f2c1a7 · 08 dic 2026</p></div></div><div><span class="timeline-marker"></span><div><strong>Cambio abierto</strong><p class="muted">Añadir ubicaciones y movimientos por sucursal · hoy</p></div></div><div><span class="timeline-marker"></span><div><strong>Migración schema 2 → 3 completada</strong><p class="muted">Inventario de taller · 1.284 documentos · 02 dic 2026</p></div></div></div></section>
+        <section class="view" data-view-panel="settings" aria-labelledby="settings-title" hidden><div class="page-intro compact-intro"><div><p class="eyebrow">CONFIGURACIÓN</p><h1 id="settings-title">El taller<br><em>por dentro.</em></h1></div></div><div class="settings-grid"><section class="side-block"><p class="eyebrow">WORKSPACE</p><h3>securedoc-workspace</h3><p class="muted">privado · main · 8f2c1a7</p><button class="button button-line" type="button" data-toast="El workspace se abrirá en GitHub a través de la GitHub App.">Abrir en GitHub ↗</button></section><section class="side-block"><p class="eyebrow">CONTROL PLANE</p><h3>Firebase</h3><p class="muted">3 punteros · 0 locks · outbox vacío</p><button class="button button-line" type="button" data-toast="Sincronización: 3 punteros, 0 locks, outbox vacío.">Ver sincronización ↗</button></section></div></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- CHANGE MODAL -->
+  <div class="modal" id="change-modal" role="dialog" aria-modal="true" aria-labelledby="change-modal-title" hidden>
+    <div class="modal-backdrop" data-close-change></div>
+    <div class="modal-panel">
+      <div class="modal-top">
+        <div><p class="eyebrow">NUEVO CAMBIO · INVENTARIO DE TALLER</p><h2 id="change-modal-title">Un cambio, con su contexto.</h2></div>
+        <button class="icon-btn" type="button" data-close-change aria-label="Cerrar">×</button>
+      </div>
+      <div class="stepper" aria-label="Pasos del cambio" aria-live="polite">
+        <div class="step is-active" data-step-dot="1"><span>01</span>Intención</div><div class="step" data-step-dot="2"><span>02</span>Contexto</div><div class="step" data-step-dot="3"><span>03</span>Propuesta</div><div class="step" data-step-dot="4"><span>04</span>Validación</div>
+      </div>
+      <div class="modal-body">
+        <section class="modal-step is-visible" data-step="1">
+          <label class="field"><span>¿Qué quieres cambiar?</span><textarea id="change-intent" rows="4" placeholder="Ej.: necesito registrar movimientos por sucursal y filtrar el stock por ubicación.">Necesito registrar movimientos por sucursal y filtrar el stock por ubicación.</textarea></label>
+          <div class="field-row"><div class="field"><span>Tipo de cambio</span><div class="choice-row"><button class="choice is-selected" type="button">Funcional</button><button class="choice" type="button">Estético</button><button class="choice" type="button">Técnico</button></div></div><div class="field"><span>Alcance</span><div class="choice-row"><button class="choice is-selected" type="button">Definición + código</button><button class="choice" type="button">Solo código</button></div></div></div>
+          <p class="field-note">La intención no sobrescribe el brief original. Se guarda como un cambio con fecha y baseline.</p>
+        </section>
+        <section class="modal-step" data-step="2">
+          <div class="baseline-card"><div><span class="mono">BASELINE</span><strong>v5 · 8f2c1a7</strong><p class="muted">Inventario de taller · schema 3</p></div><div class="baseline-stats"><div><span>spec</span><strong>3 entidades</strong></div><div><span>datos</span><strong>1.284 docs</strong></div><div><span>release</span><strong>hace 2 días</strong></div></div></div>
+          <div class="prompt-card"><div class="section-head compact"><p class="eyebrow">PROMPT CONTEXTUAL</p><button class="text-link" type="button" data-copy-prompt>Copiar ↗</button></div><pre>Vas a modificar una app existente. Baseline: v5 (8f2c1a7).
+Conserva entidades, pantallas y reglas no afectadas.
+Cambio solicitado: añadir ubicaciones y movimientos por sucursal.
+Spec actual: 3 entidades · schema 3 · dependencias [fechas, tasa-cambio].</pre></div>
+        </section>
+        <section class="modal-step" data-step="3">
+          <label class="field proposal-field"><span>Pega la propuesta que devolvió tu IA</span><textarea id="proposal-input" rows="3" placeholder="Pega aquí el JSON completo o el parche revisado…">La IA devolvió una spec completa con 3 entidades preservadas y una nueva entidad Sucursal.</textarea></label>
+          <div class="diff-head"><span class="mono">SPEC / CURRENT.JSON</span><span class="status status-amber"><span></span>3 cambios</span></div>
+          <div class="diff"><div class="diff-line add">+ entidad: Sucursal</div><div class="diff-line mod">~ movimiento: + sucursalId → Sucursal</div><div class="diff-line add">+ filtroStock.ubicacion</div><div class="diff-line keep">  Producto</div><div class="diff-line keep">  Movimiento</div><div class="diff-line del">- regla: stockPorDeposito (obsoleta)</div></div>
+          <div class="diff-head second"><span class="mono">IMPACTO</span><span class="status status-amber"><span></span>migración requerida</span></div>
+          <p class="muted">Schema 3 → 4. Se añade una colección y una referencia. Los documentos existentes no se eliminan.</p>
+          <div class="diff-head second"><span class="mono">CÓDIGO / INDEX.HTML</span><span class="status status-sage"><span></span>revisado</span></div>
+          <div class="diff code-diff"><div class="diff-line keep">  function renderStock(productos) {</div><div class="diff-line add">+   const sucursal = producto.sucursalId;</div><div class="diff-line keep">    return productos.filter(…)</div><div class="diff-line add">+     .sort((a, b) => a.sucursal.localeCompare(b.sucursal));</div><div class="diff-line keep">  }</div></div>
+        </section>
+        <section class="modal-step" data-step="4">
+          <div class="validation-list"><div><span class="check">✓</span><div><strong>Spec preservada</strong><p class="muted">2 entidades intactas, 1 modificada; 1 nueva.</p></div></div><div><span class="check">✓</span><div><strong>Código con diff</strong><p class="muted">No se reemplaza la app completa.</p></div></div><div><span class="check warn">!</span><div><strong>Migración schema 3 → 4</strong><p class="muted">Requiere aprobación explícita antes de publicar.</p></div></div><div><span class="check">✓</span><div><strong>Rollback disponible</strong><p class="muted">v5 queda como tag inmutable.</p></div></div></div>
+          <label class="confirm"><input type="checkbox" id="change-confirm"> Entiendo que este cambio modificará la definición y requerirá una migración de datos.</label>
+        </section>
+      </div>
+      <div class="modal-actions"><button class="button button-line" type="button" data-close-change>Cancelar</button><div><button class="button button-line" type="button" data-change-back>← Atrás</button><button class="button button-ink" type="button" data-change-next>Continuar ↗</button></div></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="./app.js"></script>
+</body>
+</html>

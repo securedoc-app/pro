@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "categorias": [
+    {
+      "id": "graficos",
+      "titulo": "Gráficos y tableros",
+      "descripcion": "Dibujar gráficos (barras, líneas, pastel, series) en la app."
+    },
+    {
+      "id": "tablas",
+      "titulo": "Tablas y datos",
+      "descripcion": "Mostrar, ordenar, filtrar y editar datos en tablas interactivas."
+    },
+    {
+      "id": "mapas",
+      "titulo": "Mapas",
+      "descripcion": "Mostrar mapas y ubicaciones."
+    },
+    {
+      "id": "animaciones",
+      "titulo": "Animaciones",
+      "descripcion": "Animar elementos de la interfaz."
+    }
+  ],
+  "librerias": [
+    {
+      "id": "highcharts",
+      "nombre": "Highcharts",
+      "categoria": "graficos",
+      "global": "Highcharts",
+      "css": [],
+      "scripts": [
+        "https://cdn.jsdelivr.net/npm/highcharts@11/highcharts.js",
+        "https://cdn.jsdelivr.net/npm/highcharts@11/modules/accessibility.js"
+      ],
+      "api": "Highcharts.chart(contenedor, opciones). Usa SOLO cdn.jsdelivr.net (code.highcharts.com está bloqueado)."
+    },
+    {
+      "id": "chartjs",
+      "nombre": "Chart.js",
+      "categoria": "graficos",
+      "global": "Chart",
+      "css": [],
+      "scripts": [
+        "https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"
+      ],
+      "api": "new Chart(canvas, { type, data, options }). Necesita un elemento <canvas>."
+    },
+    {
+      "id": "apexcharts",
+      "nombre": "ApexCharts",
+      "categoria": "graficos",
+      "global": "ApexCharts",
+      "css": [],
+      "scripts": [
+        "https://cdn.jsdelivr.net/npm/apexcharts@3/dist/apexcharts.min.js"
+      ],
+      "api": "new ApexCharts(contenedor, opciones).render()."
+    },
+    {
+      "id": "gridjs",
+      "nombre": "Grid.js",
+      "categoria": "tablas",
+      "global": "gridjs",
+      "css": [
+        "https://cdn.jsdelivr.net/npm/gridjs@6/dist/theme/mermaid.min.css"
+      ],
+      "scripts": [
+        "https://cdn.jsdelivr.net/npm/gridjs@6/dist/gridjs.umd.js"
+      ],
+      "api": "new gridjs.Grid({ columns: [\"Nombre\", \"Edad\"], data: [[\"Ana\", 30]], search: true, pagination: { limit: 5 } }).render(document.getElementById(\"tabla\")). Para tablas ligeras con búsqueda, orden y paginación."
+    },
+    {
+      "id": "tabulator",
+      "nombre": "Tabulator",
+      "categoria": "tablas",
+      "global": "Tabulator",
+      "css": [
+        "https://cdn.jsdelivr.net/npm/tabulator-tables@6/dist/css/tabulator.min.css"
+      ],
+      "scripts": [
+        "https://cdn.jsdelivr.net/npm/tabulator-tables@6/dist/js/tabulator.min.js"
+      ],
+      "api": "new Tabulator(\"#tabla\", { data: [{ nombre: \"Ana\", edad: 30 }], columns: [{ title: \"Nombre\", field: \"nombre\" }, { title: \"Edad\", field: \"edad\" }], layout: \"fitColumns\", pagination: true, paginationSize: 10 }). Para tablas con edición, filtros, orden, agrupación y paginación."
+    },
+    {
+      "id": "openlayers",
+      "nombre": "OpenLayers",
+      "categoria": "mapas",
+      "global": "ol",
+      "css": [
+        "https://cdn.jsdelivr.net/npm/ol@10/ol.css"
+      ],
+      "scripts": [
+        "https://cdn.jsdelivr.net/npm/ol@10/dist/ol.js"
+      ],
+      "api": "new ol.Map({ target: \"mapa\", layers: [new ol.layer.Tile({ source: new ol.source.OSM() })], view: new ol.View({ center: ol.proj.fromLonLat([lng, lat]), zoom: 13 }) }). ol.source.OSM() ya incluye la atribución de OpenStreetMap: NO la ocultes. El contenedor necesita altura CSS definida."
+    },
+    {
+      "id": "leaflet",
+      "nombre": "Leaflet",
+      "categoria": "mapas",
+      "global": "L",
+      "css": [
+        "https://cdn.jsdelivr.net/npm/leaflet@1.9/dist/leaflet.css"
+      ],
+      "scripts": [
+        "https://cdn.jsdelivr.net/npm/leaflet@1.9/dist/leaflet.js"
+      ],
+      "api": "L.map(...), L.tileLayer(\"https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png\", { attribution: \"© OpenStreetMap\" }). Incluye SIEMPRE la atribución."
+    },
+    {
+      "id": "animejs",
+      "nombre": "anime.js",
+      "categoria": "animaciones",
+      "global": "anime",
+      "css": [],
+      "scripts": [
+        "https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js"
+      ],
+      "api": "anime({ targets, ... }) para animar propiedades."
+    }
+  ]
+}
