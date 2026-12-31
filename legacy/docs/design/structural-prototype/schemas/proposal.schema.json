@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://securedoc.local/schemas/proposal.v1.json",
+  "title": "AI proposal",
+  "type": "object",
+  "required": ["changeId", "baselineReleaseId", "spec", "code", "promptId"],
+  "properties": { "changeId": {"type":"string"}, "baselineReleaseId": {"type":"string"}, "spec": {"type":"object"}, "code": {"type":"string"}, "promptId": {"type":"string"} },
+  "additionalProperties": false
+}
